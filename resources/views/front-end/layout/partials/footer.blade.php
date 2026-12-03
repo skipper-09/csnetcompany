@@ -351,8 +351,7 @@
                     <li>
                         <i class="fas fa-map-marker-alt"></i>
                         <span>
-                            <a href="{{ $link_map }}" class="map-link-static" target="_blank"
-                                rel="noopener noreferrer">{{ $alamat_pt }}</a>
+                            {{ $alamat_pt }}
                         </span>
                     </li>
                 </ul>
