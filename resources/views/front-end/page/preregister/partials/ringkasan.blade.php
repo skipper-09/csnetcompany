@@ -48,8 +48,8 @@
 
     <div class="mb-space-lg">
         <label class="flex items-start gap-space-xs cursor-pointer group">
-            <input class="mt-1 w-4 h-4 rounded text-primary focus:ring-primary-container" id="termsCheck"
-                name="terms" value="1" type="checkbox" required />
+            <input class="mt-1 w-4 h-4 rounded text-primary focus:ring-primary-container" id="termsCheck" name="terms"
+                value="1" type="checkbox" required />
             <span class="font-body-md text-body-md text-on-surface-variant leading-relaxed select-none">
                 Saya menyatakan data yang diisi benar dan menyetujui
                 <a class="text-primary hover:underline font-semibold" href="{{ route('tremofservice') }}"
@@ -76,25 +76,23 @@
 {{-- Kontak bantuan --}}
 <div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm">
     <div class="flex items-start gap-space-sm">
-        <div
-            class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+        <div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary shrink-0">
             <span class="material-symbols-outlined text-[20px]">support_agent</span>
         </div>
         <div>
-            <h4 class="font-title-sm text-title-sm text-on-surface font-bold">Butuh Bantuan Registrasi?</h4>
+            <h4 class="font-title-sm text-title-sm text-on-surface font-bold">
+                Butuh Bantuan Registrasi?
+            </h4>
             <p class="font-body-md text-body-md text-on-surface-variant mt-0.5 mb-space-sm">
-                Tim representatif kami siap memandu proses cek area dan berkas Anda.
+                Tim representatif kami siap memandu proses cek area dan
+                berkas Anda.
             </p>
             <div class="flex flex-col gap-1.5 font-body-md text-body-md">
+                @php $waNumber = preg_replace('/[^0-9]/', '', $phone_pt); @endphp
                 <a class="flex items-center gap-2 text-primary hover:underline font-semibold"
-                    href="https://wa.me/628113456789" target="_blank" rel="noopener">
+                    href="https://wa.me/{{ $waNumber }}" target="_blank" rel="noopener">
                     <span class="material-symbols-outlined text-[18px]">chat</span>
-                    WhatsApp: 0811-3456-789
-                </a>
-                <a class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors"
-                    href="tel:08001234567">
-                    <span class="material-symbols-outlined text-[18px]">call</span>
-                    Toll-Free: 0800-1-CSNET (27638)
+                    WhatsApp: {{ $phone_pt }}
                 </a>
             </div>
         </div>

@@ -29,7 +29,7 @@
                 Promo Pasang Baru: Gratis Biaya Instalasi!
             </h3>
             <p class="font-body-md text-body-md text-primary-fixed">
-                Hemat Rp 350.000 termasuk kabel dropcore hingga 150 meter &amp; pinjam-pakai modem.
+                Hemat Termasuk kabel dropcore hingga 200 meter &amp; pinjam-pakai modem.
             </p>
         </div>
     </div>

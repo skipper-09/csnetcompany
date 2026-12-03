@@ -120,7 +120,8 @@
             set("nama", item.nama);
             set("mbps", `${item.mbps} Mbps`);
             biaya.forEach((key) => set(key, formatRp(item[key])));
-            set("total", formatRp(biaya.reduce((sum, key) => sum + Number(item[key] || 0), 0)));
+            set("total", formatRp(Math.round((biaya.reduce((sum, key) => sum + Number(item[key] || 0), 0)) /
+                1000) * 1000));
         }
 
         function highlightPlan(card, active) {
@@ -162,7 +163,7 @@
                     <ul class="space-y-1.5 font-body-md text-body-md text-on-surface-variant mb-space-md">${fitur}</ul>
                 </div>
                 <div class="pt-space-xs border-t border-surface-container flex items-baseline justify-between">
-                    <span class="font-title-sm text-title-sm text-primary font-bold">${formatRp(item.harga)}</span>
+                    <span class="font-title-sm text-title-sm text-primary font-bold">${formatRp(Math.round((item.harga + item.ppn + item.bhp_uso + item.pph_23) / 1000) * 1000)}</span>
                     <span class="font-label-md text-label-md text-outline">/ bulan (Netto)</span>
                 </div>`;
 
@@ -432,7 +433,8 @@
                         if (!event.lengthComputable) return;
                         uploaded = Math.round((event.loaded / event.total) * 100);
                         // Setelah 100% server masih meneruskan data ke API billing
-                        setProgress(uploaded < 100 ? "Mengunggah data..." : "Memproses pengajuan...",
+                        setProgress(uploaded < 100 ? "Mengunggah data..." :
+                            "Memproses pengajuan...",
                             uploaded);
                     });
                     return xhr;

@@ -522,8 +522,8 @@
                                                 <div>
                                                     <h3 class="font-title-sm text-title-sm font-bold text-white">Promo
                                                         Pasang Baru: Gratis Biaya Instalasi!</h3>
-                                                    <p class="font-body-md text-body-md text-primary-fixed">Hemat Rp
-                                                        350.000 termasuk kabel dropcore hingga 150 meter &amp; pinjam-pakai
+                                                    <p class="font-body-md text-body-md text-primary-fixed">Hemat Termasuk
+                                                        kabel dropcore hingga 200 meter &amp; pinjam-pakai
                                                         modem.</p>
                                                 </div>
                                             </div>
