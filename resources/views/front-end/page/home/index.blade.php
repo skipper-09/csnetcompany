@@ -414,8 +414,7 @@
                                 <path d="M5 12h14M13 6l6 6-6 6"></path>
                             </svg>
                         </a>
-                        <a href="https://wa.me/6282116879977?text=Halo" target="_blank" rel="noopener"
-                            class="hcs-btn hcs-btn--outline">
+                        <a href="{{ $wa_me }}" target="_blank" rel="noopener" class="hcs-btn hcs-btn--outline">
                             <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"
                                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"></path>
@@ -489,9 +488,9 @@
                         <!-- BRAND LOGO IMAGE -->
                         <!-- @foreach ($partner as $item)
     <div class="brand-logo p-2">
-                                                                <a href="#"><img class="img-fluid"
-                                                                        src="{{ url('storage/images/partner/' . $item->logo) }}" alt="brand-logo"></a>
-                                                            </div>
+                                                                            <a href="#"><img class="img-fluid"
+                                                                                    src="{{ url('storage/images/partner/' . $item->logo) }}" alt="brand-logo"></a>
+                                                                        </div>
     @endforeach -->
 
                     </div>

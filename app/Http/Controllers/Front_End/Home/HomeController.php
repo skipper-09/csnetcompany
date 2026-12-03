@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Front_End\Home;
 use App\Http\Controllers\Controller;
 use App\Models\Faq;
 use App\Models\partner;
+use App\Models\Setting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 
@@ -14,19 +15,14 @@ class HomeController extends Controller
     {
 
         $pathjson = public_path('/data/datareviewidnet.json');
-
-
-        // Baca konten file JSON
+        $wa_me = Setting::query()->where('key', 'wa_me')->first()?->value;
         $jsonData = File::get($pathjson);
-
-
-        // Decode JSON menjadi array
         $datajson = json_decode($jsonData, true);
 
-        // Kirim data ke tampilan Blade
         $data = [
             'page_name' => 'Home',
             'navlight' => true,
+            'wa_me' => $wa_me,
             'partner' => partner::all(),
             'faq' => Faq::where('type', 'All')->limit(10)->get(),
             'review' => $datajson
