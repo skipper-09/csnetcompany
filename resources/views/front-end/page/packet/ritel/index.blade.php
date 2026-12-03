@@ -18,23 +18,23 @@
 
 
         /* .nav-tabs .nav-link {
-                                                        background-color: #f8f9fa;
-                                                        border: 1px solid #dee2e6;
-                                                        color: #495057;
-                                                        margin-right: 5px;
-                                                        border-radius: 0.25rem 0.25rem 0 0;
-                                                    }
+                                                                background-color: #f8f9fa;
+                                                                border: 1px solid #dee2e6;
+                                                                color: #495057;
+                                                                margin-right: 5px;
+                                                                border-radius: 0.25rem 0.25rem 0 0;
+                                                            }
 
-                                                    .nav-tabs .nav-link.active {
-                                                        background-color: #fff;
-                                                        border-color: #dee2e6 #dee2e6 #fff;
-                                                        color: #495057;
-                                                    }
+                                                            .nav-tabs .nav-link.active {
+                                                                background-color: #fff;
+                                                                border-color: #dee2e6 #dee2e6 #fff;
+                                                                color: #495057;
+                                                            }
 
-                                                    .nav-tabs .nav-link:hover {
-                                                        border-color: #e9ecef #e9ecef #dee2e6;
-                                                        color: #0056b3;
-                                                    } */
+                                                            .nav-tabs .nav-link:hover {
+                                                                border-color: #e9ecef #e9ecef #dee2e6;
+                                                                color: #0056b3;
+                                                            } */
     </style>
 @endpush
 
@@ -430,7 +430,7 @@
                 </div>
             </div> <!-- END SECTION TITLE -->
             <!-- PRICING TABLES -->
-            <div class="pricing-1-wrapper">
+            {{-- <div class="pricing-1-wrapper">
                 <div class="row row-cols-1 row-cols-md-3">
                     <!-- STARTER PLAN -->
                     @foreach ($packet as $item)
@@ -474,7 +474,7 @@
                         </div> <!-- END STARTER PLAN -->
                     @endforeach
                 </div>
-            </div> <!-- PRICING TABLES -->
+            </div> <!-- PRICING TABLES --> --}}
         </div> <!-- End container -->
     </section>
 
@@ -610,7 +610,7 @@
  --}}
 
     <!-- FAQs-2                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ============================================= -->
-    <section id="faqs-2" class="mt-100 pb-100 gr--whitesmoke inner-page-hero faqs-section division">
+    {{-- <section id="faqs-2" class="mt-100 pb-100 gr--whitesmoke inner-page-hero faqs-section division">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-lg-11 col-xl-10">
@@ -652,7 +652,7 @@
                 </div>
             </div> <!-- End row -->
         </div> <!-- End container -->
-    </section> <!-- END FAQs-2 -->
+    </section> <!-- END FAQs-2 --> --}}
 
 
 

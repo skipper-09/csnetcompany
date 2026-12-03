@@ -38,7 +38,8 @@
                         </p>
 
                         <!-- Button -->
-                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSf1sPLmiSKLm76-xntqfTtDP4U-Doi_3pM3EagyOKA-4mtxHA/viewform" class="btn r-04 btn--theme hover--theme">Berlangganan Sekarang</a>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSf1sPLmiSKLm76-xntqfTtDP4U-Doi_3pM3EagyOKA-4mtxHA/viewform"
+                            class="btn r-04 btn--theme hover--theme">Berlangganan Sekarang</a>
 
                     </div>
                 </div> <!-- END HERO TEXT -->
@@ -272,8 +273,7 @@
                                     @foreach ($item->packetDescription as $des)
                                         <li>
                                             <img style="width: 24px; margin-right: 0.5rem"
-                                                src="{{ url('storage/images/descrip/' . $des->logo) }}" alt="Description"
-                                            >
+                                                src="{{ url('storage/images/descrip/' . $des->logo) }}" alt="Description">
                                             <span>{{ $des->name }}</span>
                                         </li>
                                     @endforeach
@@ -297,7 +297,8 @@
     </section> <!-- END FEATURES-7 -->
 
     <!-- IMAGE CONTENT============================================= -->
-    <section id="lnk-2" class="bg--05 bg--scroll ct-10 content-section division">
+    <section id="lnk-2" class="bg--05 bg--scroll ct-10 content-section division"
+        style="margin-bottom: 150px !important">
         <div class="section-overlay pt-100">
             <div class="container">
                 <!-- SECTION TITLE -->
@@ -331,7 +332,7 @@
     </section> <!-- END IMAGE CONTENT -->
 
     <!-- FAQs-2                                                                                                                                                                                                                                                                                                                  ============================================= -->
-    <section id="faqs-2" class="gr--whitesmoke pb-30 inner-page-hero faqs-section division">
+    {{-- <section id="faqs-2" class="gr--whitesmoke pb-30 inner-page-hero faqs-section division">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-lg-11 col-xl-10">
@@ -373,7 +374,7 @@
                 </div>
             </div> <!-- End row -->
         </div> <!-- End container -->
-    </section> <!-- END FAQs-2 -->
+    </section> <!-- END FAQs-2 --> --}}
 
 @endsection
 

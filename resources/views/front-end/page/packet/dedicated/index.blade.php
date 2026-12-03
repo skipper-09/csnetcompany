@@ -114,7 +114,7 @@
         </div> <!-- End section overlay -->
     </section> <!-- END IMAGE CONTENT -->
 
-    <section id="features-7" class="pt-100 features-section division">
+    <section id="features-7" class="pt-100 features-section division mb-4">
         <div class="container">
             <!-- SECTION TITLE -->
             <div class="row justify-content-center">
@@ -237,7 +237,7 @@
         </div> <!-- End container -->
     </section>
 
-    <section id="banner-3" class="py-100 banner-section">
+    {{-- <section id="banner-3" class="py-100 banner-section">
         <div class="container">
             <!-- BANNER-3 WRAPPER -->
             <div class="banner-3-wrapper bg--05 bg--scroll r-16">
@@ -263,10 +263,10 @@
                 </div> <!-- End banner overlay -->
             </div> <!-- END BANNER-3 WRAPPER -->
         </div> <!-- End container -->
-    </section> <!-- END BANNER-12 -->
+    </section> <!-- END BANNER-12 --> --}}
 
     <!-- FAQs-2                                                                                                                                        ============================================= -->
-    <section id="faqs-2" class=" pb-30 inner-page-hero faqs-section division">
+    {{-- <section id="faqs-2" class=" pb-30 inner-page-hero faqs-section division">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-lg-11 col-xl-10">
@@ -307,5 +307,5 @@
                 </div>
             </div> <!-- End row -->
         </div> <!-- End container -->
-    </section> <!-- END FAQs-2 -->
+    </section> <!-- END FAQs-2 --> --}}
 @endsection

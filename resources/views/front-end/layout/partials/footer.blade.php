@@ -221,6 +221,8 @@
             'tiktok',
             'youtube',
             'wa_me',
+            'link_daftar_idvision',
+            'link_daftar_cloudpedia',
         ])
         ->pluck('value', 'key');
 
@@ -234,6 +236,8 @@
     $instagram = $settings['instagram'] ?? null;
     $tiktok = $settings['tiktok'] ?? null;
     $youtube = $settings['youtube'] ?? null;
+    $idvision = $settings['link_daftar_idvision'] ?? null;
+    $cloudpedia = $settings['link_daftar_cloudpedia'] ?? null;
 
     $socials = [
         ['name' => 'Email', 'icon' => 'far fa-envelope', 'class' => 'sc-email', 'url' => 'mailto:admin@mycsnet.com'],
@@ -282,10 +286,13 @@
             ['label' => 'Dedicated', 'url' => route('packet.dedicated')],
             ['label' => 'Internet + TV', 'url' => route('packet.internettv')],
         ],
-        'Pelanggan' => [
-            ['label' => 'Daftar', 'url' => route('packet.ritel')],
-            ['label' => 'Billing', 'url' => 'https://client.idnet.id/login', 'external' => true],
-            ['label' => 'Hubungi Kami', 'url' => route('contact')],
+        'Daftar Pelanggan' => [
+            ['label' => 'Ritel', 'url' => route('preregister')],
+            ['label' => 'Bisnis', 'url' => route('preregister_bisnis')],
+            ['label' => 'Idvision TV ', 'url' => $idvision],
+            ['label' => 'Cloudpedia Hosting ', 'url' => $cloudpedia],
+            // ['label' => 'Billing', 'url' => 'https://client.idnet.id/login', 'external' => true],
+            // ['label' => 'Hubungi Kami', 'url' => route('contact')],
         ],
         'Informasi' => [
             ['label' => 'Terms of Use', 'url' => route('tremofservice')],
