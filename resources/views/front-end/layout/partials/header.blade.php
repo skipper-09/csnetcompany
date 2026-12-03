@@ -109,6 +109,22 @@
                                     </li>
                                 </ul>
                             </li>
+                            @if ($memberLink)
+                                <li class="nav-cta-item mobile-last-link" aria-haspopup="true">
+                                    <a href="{{ $memberLink }}" class="nav-cta nav-cta--blue" target="_blank"
+                                        rel="noopener">
+                                        <span style="display:inline-flex;align-items:center;gap:6px;">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+                                                <path d="m10 17 5-5-5-5M15 12H3" />
+                                            </svg>
+                                            Login Member
+                                        </span>
+                                    </a>
+                                </li>
+                            @endif
                             <!-- SIGN UP BUTTON -->
                             {{-- <li class="nl-simple" aria-haspopup="true">
                             <a href="signup-2.html" class="btn r-04 btn--theme hover--tra-black last-link">Sign up</a>

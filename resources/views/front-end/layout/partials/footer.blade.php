@@ -1,368 +1,372 @@
-<footer id="footer-3" class="pt-100 footer">
+<style>
+    .csnet-footer {
+        background: linear-gradient(120deg, #072f6b, #0B4FA8, #0d63cc, #083d85, #0B4FA8, #072f6b);
+        background-size: 400% 400%;
+        animation: cfBgShift 18s ease-in-out infinite;
+        color: rgba(255, 255, 255, .75);
+        padding: 80px 0 0;
+        font-size: 15px;
+    }
+
+    @keyframes cfBgShift {
+        0% {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .csnet-footer {
+            animation: none;
+            background-position: 50% 50%;
+        }
+    }
+
+    .csnet-footer a {
+        color: rgba(255, 255, 255, .75);
+        text-decoration: none;
+        transition: color .2s ease;
+    }
+
+    .csnet-footer a:hover {
+        color: #fff;
+    }
+
+    .cf-logo {
+        max-height: 48px;
+        width: auto;
+    }
+
+    .cf-tagline {
+        margin: 18px 0 24px;
+        max-width: 320px;
+        line-height: 1.7;
+    }
+
+    .cf-title {
+        color: #fff;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        position: relative;
+        padding-bottom: 10px;
+    }
+
+    .cf-title::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 28px;
+        height: 3px;
+        border-radius: 3px;
+        background: #2f7bff;
+    }
+
+    .cf-links,
+    .cf-contact,
+    .cf-socials {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .cf-links li {
+        margin-bottom: 12px;
+    }
+
+    .cf-links a {
+        display: inline-block;
+        transition: color .2s ease, transform .2s ease;
+    }
+
+    .cf-links a:hover {
+        transform: translateX(4px);
+    }
+
+    .cf-contact li {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        margin-bottom: 14px;
+        line-height: 1.6;
+        word-break: break-word;
+    }
+
+    .cf-contact i {
+        color: #2f7bff;
+        font-size: 16px;
+        margin-top: 4px;
+        width: 16px;
+        flex-shrink: 0;
+        text-align: center;
+    }
+
+    .cf-socials {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .cf-socials a {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 18px;
+        transition: transform .2s ease, filter .2s ease, box-shadow .2s ease;
+    }
+
+    .cf-socials a:hover {
+        color: #fff;
+        transform: translateY(-3px);
+        filter: brightness(1.15);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, .3);
+    }
+
+    .cf-socials .sc-email {
+        background: #0a7ea4;
+    }
+
+    .cf-socials .sc-whatsapp {
+        background: #1e8449;
+    }
+
+    .cf-socials .sc-facebook {
+        background: #1877f2;
+    }
+
+    .cf-socials .sc-instagram {
+        background: #c13584;
+    }
+
+    /* .cf-socials .sc-x {
+        background: #1c2b3a;
+    } */
+
+    .cf-socials .sc-tiktok {
+        background: #183a4a;
+    }
+
+    /*
+    .cf-socials .sc-threads {
+        background: #788377;
+    } */
+
+    .cf-socials .sc-youtube {
+        background: #e0352b;
+    }
+
+    .cf-bottom {
+        margin-top: 60px;
+        padding: 24px 0;
+        border-top: 1px solid rgba(255, 255, 255, .1);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 14px;
+    }
+
+    .cf-bottom p {
+        margin: 0;
+    }
+
+    .cf-bottom-links {
+        display: flex;
+        gap: 20px;
+    }
+
+    @media (max-width: 767.98px) {
+        .csnet-footer {
+            padding-top: 60px;
+        }
+
+        .cf-bottom {
+            flex-direction: column;
+            text-align: center;
+        }
+    }
+
+    .map-link-static,
+    .map-link-static:hover,
+    .map-link-static:visited,
+    .map-link-static:focus {
+        color: inherit !important;
+        text-decoration: none !important;
+    }
+</style>
+
+@php
+    $settings = \App\Models\Setting::query()
+        ->whereIn('key', [
+            'company_name',
+            'member_link',
+            'alamat_pt',
+            'link_map',
+            'phone_pt',
+            'email_pt',
+            'instagram',
+            'tiktok',
+            'youtube',
+            'wa_me',
+        ])
+        ->pluck('value', 'key');
+
+    $company_name = $settings['company_name'] ?? null;
+    $memberLink = $settings['member_link'] ?? null;
+    $alamat_pt = $settings['alamat_pt'] ?? null;
+    $link_map = $settings['link_map'] ?? null;
+    $email_pt = $settings['email_pt'] ?? null;
+    $phone_pt = $settings['phone_pt'] ?? null;
+    $wa_me = $settings['wa_me'] ?? null;
+    $instagram = $settings['instagram'] ?? null;
+    $tiktok = $settings['tiktok'] ?? null;
+    $youtube = $settings['youtube'] ?? null;
+
+    $socials = [
+        ['name' => 'Email', 'icon' => 'far fa-envelope', 'class' => 'sc-email', 'url' => 'mailto:admin@mycsnet.com'],
+        [
+            'name' => 'WhatsApp',
+            'icon' => 'fab fa-whatsapp',
+            'class' => 'sc-whatsapp',
+            'url' => $wa_me,
+        ],
+        // [
+        //     'name' => 'Facebook',
+        //     'icon' => 'fab fa-facebook-f',
+        //     'class' => 'sc-facebook',
+        //     'url' => 'https://www.facebook.com/CSNetbwi',
+        // ],
+        [
+            'name' => 'Instagram',
+            'icon' => 'fab fa-instagram',
+            'class' => 'sc-instagram',
+            'url' => $instagram,
+        ],
+        // ['name' => 'X', 'icon' => 'fab fa-x-twitter', 'class' => 'sc-x', 'url' => 'https://x.com/USERNAME'],
+        [
+            'name' => 'TikTok',
+            'icon' => 'fab fa-tiktok',
+            'class' => 'sc-tiktok',
+            'url' => $tiktok,
+        ],
+        // [
+        //     'name' => 'Threads',
+        //     'icon' => 'fab fa-threads',
+        //     'class' => 'sc-threads',
+        //     'url' => 'https://www.threads.net/@USERNAME',
+        // ],
+        [
+            'name' => 'YouTube',
+            'icon' => 'fab fa-youtube',
+            'class' => 'sc-youtube',
+            'url' => $youtube,
+        ],
+    ];
+
+    $menus = [
+        'Paket & Harga' => [
+            ['label' => 'Broadband', 'url' => route('packet.ritel')],
+            ['label' => 'Dedicated', 'url' => route('packet.dedicated')],
+            ['label' => 'Internet + TV', 'url' => route('packet.internettv')],
+        ],
+        'Pelanggan' => [
+            ['label' => 'Daftar', 'url' => route('packet.ritel')],
+            ['label' => 'Billing', 'url' => 'https://client.idnet.id/login', 'external' => true],
+            ['label' => 'Hubungi Kami', 'url' => route('contact')],
+        ],
+        'Informasi' => [
+            ['label' => 'Terms of Use', 'url' => route('tremofservice')],
+            ['label' => 'Privacy Policy', 'url' => route('privacy')],
+        ],
+    ];
+@endphp
+
+<footer class="csnet-footer">
     <div class="container">
-        <!-- FOOTER CONTENT -->
-        <div class="row">
-            <!-- FOOTER LOGO -->
-            <div class="col-xl-3">
-                <div class="footer-info">
-                    <img class="footer-logo" src="{{ asset('front-end/images/logoo-csnet.webp') }}" alt="footer-logo">
-                </div>
-            </div>
-            <!-- FOOTER LINKS -->
-            <div class="col-sm-4 col-md-3 col-xl-2">
-                <div class="footer-links fl-1">
+        <div class="row gy-5">
 
-                    <h6 class="s-17 w-700 text-white">Paket & Harga</h6>
+            <div class="col-lg-4">
+                <a href="{{ url('/') }}" class="d-inline-block">
+                    <img class="cf-logo" src="{{ asset('front-end/images/logoo-csnet.webp') }}" alt="CSNET">
+                </a>
+                <p class="cf-tagline">
+                    Layanan internet cepat dan stabil untuk rumah dan bisnis Anda.
+                </p>
 
-                    <!-- Links -->
-                    <ul class="foo-links clearfix">
+                <ul class="cf-socials">
+                    @foreach ($socials as $social)
                         <li>
-                            <a href="{{ route('packet.ritel') }}">
-                                <p class="text-white">Broadband</p>
+                            <a href="{{ $social['url'] }}" class="{{ $social['class'] }}"
+                                aria-label="{{ $social['name'] }}" title="{{ $social['name'] }}"
+                                @unless (str_starts_with($social['url'], 'mailto:'))
+                                   target="_blank" rel="noopener noreferrer"
+                               @endunless>
+                                <i class="{{ $social['icon'] }}"></i>
                             </a>
                         </li>
-                        <li>
-                            <a href="{{ route('packet.dedicated') }}">
-                                <p class="text-white">Dedicated</p>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('packet.internettv') }}">
-                                <p class="text-white">Internet + TV</p>
-                            </a>
-                        </li>
-                    </ul>
-
-                </div>
-            </div> <!-- END FOOTER LINKS -->
-
-
-            <!-- FOOTER LINKS -->
-            <div class="col-sm-4 col-md-3 col-xl-2">
-                <div class="footer-links fl-2">
-
-                    <!-- Title -->
-                    <h6 class="s-17 w-700 text-white">Pelanggan</h6>
-
-                    <!-- Links -->
-                    <ul class="foo-links clearfix">
-                        <li>
-                            <a href="{{ route('packet.ritel') }}">
-                                <p class="text-white">Daftar</p>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://client.idnet.id/login" target="_blank" rel="noopener noreferrer">
-                                <p class="text-white">Billing</p>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('contact') }}">
-                                <p class="text-white">Hubungi Kami</p>
-                            </a>
-                        </li>
-                    </ul>
-
-                </div>
-            </div> <!-- END FOOTER LINKS -->
-
-
-            <!-- FOOTER LINKS -->
-            <div class="col-sm-4 col-md-3 col-xl-2">
-                <div class="footer-links fl-3">
-
-                    <!-- Title -->
-                    <h6 class="s-17 w-700 text-white">informasi</h6>
-
-                    <!-- Links -->
-                    <ul class="foo-links clearfix">
-                        <li>
-                            <a href="{{ route('tremofservice') }}">
-                                <p class="text-white">Terms of Use</p>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('privacy') }}">
-                                <p class="text-white">Privacy Policy</p>
-                            </a>
-                        </li>
-                        {{-- <li>
-                            <a href="{{ route('career') }}">
-                                <p class="text-white">Career</p>
-                            </a>
-                        </li> --}}
-                    </ul>
-
-                </div>
-            </div> <!-- END FOOTER LINKS -->
-
-
-            <!-- FOOTER LINKS -->
-            <div class="col-sm-6 col-md-3">
-                <div class="footer-links fl-4">
-
-                    <!-- Title -->
-                    <h6 class="s-17 w-700 text-white">Hubungi Kami</h6>
-                    <p class="s-15">
-                        Untuk informasi lebih lanjut mengenai CSNET silakan hubungi kami di:
-                    </p>
-
-                    <!-- Mail Link -->
-                    <p class="footer-mail-link ico-25">
-                    <div class="d-flex ico-25 align-content-center align-items-center gap-2">
-                        <span class="flaticon-email"></span>
-                        <a href="mailto:admin@csnet.id">
-                            <p class="s-15 text-white">admin@mycsnet.com</p>
-                            {{-- <p class="s-15 text-white">admin@csnet.id</p> --}}
-                        </a>
-                    </div>
-                    </p>
-
-                    <!-- Social Links -->
-                    {{-- <ul class="footer-socials ico-25 text-center clearfix">
-                        <li>
-                            <a href="https://www.facebook.com/CSNetbwi" target="_blank">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="#fff" width="32" height="32"
-                                    viewBox="0 0 32 32">
-                                    <path
-                                        d="M16,2c-7.732,0-14,6.268-14,14,0,6.566,4.52,12.075,10.618,13.588v-9.31h-2.887v-4.278h2.887v-1.843c0-4.765,2.156-6.974,6.835-6.974,.887,0,2.417,.174,3.043,.348v3.878c-.33-.035-.904-.052-1.617-.052-2.296,0-3.183,.87-3.183,3.13v1.513h4.573l-.786,4.278h-3.787v9.619c6.932-.837,12.304-6.74,12.304-13.897,0-7.732-6.268-14-14-14Z">
-                                    </path>
-                                </svg>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://www.instagram.com/csnet_id/" target="_blank">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="#fff" width="32" height="32"
-                                    viewBox="0 0 32 32">
-                                    <path
-                                        d="M10.202,2.098c-1.49,.07-2.507,.308-3.396,.657-.92,.359-1.7,.84-2.477,1.619-.776,.779-1.254,1.56-1.61,2.481-.345,.891-.578,1.909-.644,3.4-.066,1.49-.08,1.97-.073,5.771s.024,4.278,.096,5.772c.071,1.489,.308,2.506,.657,3.396,.359,.92,.84,1.7,1.619,2.477,.779,.776,1.559,1.253,2.483,1.61,.89,.344,1.909,.579,3.399,.644,1.49,.065,1.97,.08,5.771,.073,3.801-.007,4.279-.024,5.773-.095s2.505-.309,3.395-.657c.92-.36,1.701-.84,2.477-1.62s1.254-1.561,1.609-2.483c.345-.89,.579-1.909,.644-3.398,.065-1.494,.081-1.971,.073-5.773s-.024-4.278-.095-5.771-.308-2.507-.657-3.397c-.36-.92-.84-1.7-1.619-2.477s-1.561-1.254-2.483-1.609c-.891-.345-1.909-.58-3.399-.644s-1.97-.081-5.772-.074-4.278,.024-5.771,.096m.164,25.309c-1.365-.059-2.106-.286-2.6-.476-.654-.252-1.12-.557-1.612-1.044s-.795-.955-1.05-1.608c-.192-.494-.423-1.234-.487-2.599-.069-1.475-.084-1.918-.092-5.656s.006-4.18,.071-5.656c.058-1.364,.286-2.106,.476-2.6,.252-.655,.556-1.12,1.044-1.612s.955-.795,1.608-1.05c.493-.193,1.234-.422,2.598-.487,1.476-.07,1.919-.084,5.656-.092,3.737-.008,4.181,.006,5.658,.071,1.364,.059,2.106,.285,2.599,.476,.654,.252,1.12,.555,1.612,1.044s.795,.954,1.051,1.609c.193,.492,.422,1.232,.486,2.597,.07,1.476,.086,1.919,.093,5.656,.007,3.737-.006,4.181-.071,5.656-.06,1.365-.286,2.106-.476,2.601-.252,.654-.556,1.12-1.045,1.612s-.955,.795-1.608,1.05c-.493,.192-1.234,.422-2.597,.487-1.476,.069-1.919,.084-5.657,.092s-4.18-.007-5.656-.071M21.779,8.517c.002,.928,.755,1.679,1.683,1.677s1.679-.755,1.677-1.683c-.002-.928-.755-1.679-1.683-1.677,0,0,0,0,0,0-.928,.002-1.678,.755-1.677,1.683m-12.967,7.496c.008,3.97,3.232,7.182,7.202,7.174s7.183-3.232,7.176-7.202c-.008-3.97-3.233-7.183-7.203-7.175s-7.182,3.233-7.174,7.203m2.522-.005c-.005-2.577,2.08-4.671,4.658-4.676,2.577-.005,4.671,2.08,4.676,4.658,.005,2.577-2.08,4.671-4.658,4.676-2.577,.005-4.671-2.079-4.676-4.656h0">
-                                    </path>
-                                </svg>
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="https://www.tiktok.com/@csnet_official" target="_blank">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="#fff" width="32" height="32"
-                                    viewBox="0 0 32 32">
-                                    <path
-                                        d="M24.562,7.613c-1.508-.983-2.597-2.557-2.936-4.391-.073-.396-.114-.804-.114-1.221h-4.814l-.008,19.292c-.081,2.16-1.859,3.894-4.039,3.894-.677,0-1.315-.169-1.877-.465-1.288-.678-2.169-2.028-2.169-3.582,0-2.231,1.815-4.047,4.046-4.047,.417,0,.816,.069,1.194,.187v-4.914c-.391-.053-.788-.087-1.194-.087-4.886,0-8.86,3.975-8.86,8.86,0,2.998,1.498,5.65,3.783,7.254,1.439,1.01,3.19,1.606,5.078,1.606,4.886,0,8.86-3.975,8.86-8.86V11.357c1.888,1.355,4.201,2.154,6.697,2.154v-4.814c-1.345,0-2.597-.4-3.647-1.085Z">
-                                    </path>
-                                </svg>
-                            </a>
-                        </li>
-                    </ul> --}}
-                </div>
-            </div> <!-- END FOOTER LINKS -->
-        </div> <!-- END FOOTER CONTENT -->
-        <hr> <!-- FOOTER DIVIDER LINE -->
-        <!-- BOTTOM FOOTER -->
-        <div class="bottom-footer">
-            <div class="row row-cols-1 row-cols-md-2 d-flex align-items-center">
-                <!-- FOOTER COPYRIGHT -->
-                <div class="col">
-                    <div class="footer-copyright">
-                        <p class="p-sm">&copy; 2026 PT CAHAYA SENTRA INTERNET. <span>All Rights Reserved</span></p>
-                    </div>
-                    {{-- <div class="footer-copyright"><p class="p-sm">&copy; 2024 PT CAHAYA SOLUSINDO INTERNUSA. <span>All Rights Reserved</span></p></div> --}}
-                </div>
-            </div> <!-- End row -->
-        </div> <!-- END BOTTOM FOOTER -->
-    </div> <!-- End container -->
-</footer>
-
-{{-- <footer id="footer-3" class="pt-100 footer">
-    <div class="container">
-        <!-- FOOTER CONTENT -->
-        <div class="row">
-            <!-- FOOTER LOGO -->
-            <div class="col-xl-3">
-                <div class="footer-info">
-                    <img class="footer-logo" src="{{ asset('front-end/images/logoo-csnet.webp') }}" alt="footer-logo">
-                </div>
-                <!-- Social Links -->
-                <!-- Title -->
-                <h6 class="s-17 w-700 text-white">Sosial Media</h6>
-                <ul class="footer-socials ico-25 text-center clearfix">
-                    <li>
-                        <a href="https://www.facebook.com/CSNetbwi" target="_blank">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="#fff" width="32" height="32" viewBox="0 0 32 32"><path d="M16,2c-7.732,0-14,6.268-14,14,0,6.566,4.52,12.075,10.618,13.588v-9.31h-2.887v-4.278h2.887v-1.843c0-4.765,2.156-6.974,6.835-6.974,.887,0,2.417,.174,3.043,.348v3.878c-.33-.035-.904-.052-1.617-.052-2.296,0-3.183,.87-3.183,3.13v1.513h4.573l-.786,4.278h-3.787v9.619c6.932-.837,12.304-6.74,12.304-13.897,0-7.732-6.268-14-14-14Z"></path></svg>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://www.instagram.com/csnet_id/" target="_blank">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="#fff" width="32" height="32" viewBox="0 0 32 32"><path d="M10.202,2.098c-1.49,.07-2.507,.308-3.396,.657-.92,.359-1.7,.84-2.477,1.619-.776,.779-1.254,1.56-1.61,2.481-.345,.891-.578,1.909-.644,3.4-.066,1.49-.08,1.97-.073,5.771s.024,4.278,.096,5.772c.071,1.489,.308,2.506,.657,3.396,.359,.92,.84,1.7,1.619,2.477,.779,.776,1.559,1.253,2.483,1.61,.89,.344,1.909,.579,3.399,.644,1.49,.065,1.97,.08,5.771,.073,3.801-.007,4.279-.024,5.773-.095s2.505-.309,3.395-.657c.92-.36,1.701-.84,2.477-1.62s1.254-1.561,1.609-2.483c.345-.89,.579-1.909,.644-3.398,.065-1.494,.081-1.971,.073-5.773s-.024-4.278-.095-5.771-.308-2.507-.657-3.397c-.36-.92-.84-1.7-1.619-2.477s-1.561-1.254-2.483-1.609c-.891-.345-1.909-.58-3.399-.644s-1.97-.081-5.772-.074-4.278,.024-5.771,.096m.164,25.309c-1.365-.059-2.106-.286-2.6-.476-.654-.252-1.12-.557-1.612-1.044s-.795-.955-1.05-1.608c-.192-.494-.423-1.234-.487-2.599-.069-1.475-.084-1.918-.092-5.656s.006-4.18,.071-5.656c.058-1.364,.286-2.106,.476-2.6,.252-.655,.556-1.12,1.044-1.612s.955-.795,1.608-1.05c.493-.193,1.234-.422,2.598-.487,1.476-.07,1.919-.084,5.656-.092,3.737-.008,4.181,.006,5.658,.071,1.364,.059,2.106,.285,2.599,.476,.654,.252,1.12,.555,1.612,1.044s.795,.954,1.051,1.609c.193,.492,.422,1.232,.486,2.597,.07,1.476,.086,1.919,.093,5.656,.007,3.737-.006,4.181-.071,5.656-.06,1.365-.286,2.106-.476,2.601-.252,.654-.556,1.12-1.045,1.612s-.955,.795-1.608,1.05c-.493,.192-1.234,.422-2.597,.487-1.476,.069-1.919,.084-5.657,.092s-4.18-.007-5.656-.071M21.779,8.517c.002,.928,.755,1.679,1.683,1.677s1.679-.755,1.677-1.683c-.002-.928-.755-1.679-1.683-1.677,0,0,0,0,0,0-.928,.002-1.678,.755-1.677,1.683m-12.967,7.496c.008,3.97,3.232,7.182,7.202,7.174s7.183-3.232,7.176-7.202c-.008-3.97-3.233-7.183-7.203-7.175s-7.182,3.233-7.174,7.203m2.522-.005c-.005-2.577,2.08-4.671,4.658-4.676,2.577-.005,4.671,2.08,4.676,4.658,.005,2.577-2.08,4.671-4.658,4.676-2.577,.005-4.671-2.079-4.676-4.656h0"></path></svg>
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="https://www.tiktok.com/@csnet_official" target="_blank">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="#fff" width="32" height="32" viewBox="0 0 32 32"><path d="M24.562,7.613c-1.508-.983-2.597-2.557-2.936-4.391-.073-.396-.114-.804-.114-1.221h-4.814l-.008,19.292c-.081,2.16-1.859,3.894-4.039,3.894-.677,0-1.315-.169-1.877-.465-1.288-.678-2.169-2.028-2.169-3.582,0-2.231,1.815-4.047,4.046-4.047,.417,0,.816,.069,1.194,.187v-4.914c-.391-.053-.788-.087-1.194-.087-4.886,0-8.86,3.975-8.86,8.86,0,2.998,1.498,5.65,3.783,7.254,1.439,1.01,3.19,1.606,5.078,1.606,4.886,0,8.86-3.975,8.86-8.86V11.357c1.888,1.355,4.201,2.154,6.697,2.154v-4.814c-1.345,0-2.597-.4-3.647-1.085Z"></path></svg>
-                        </a>
-                    </li>
-
-                    
+                    @endforeach
                 </ul>
             </div>
 
-
-            <!-- FOOTER LINKS -->
-            <div class="col-sm-4 col-md-3 col-xl-2">
-                <div class="footer-links fl-1">
-
-                    <!-- Title -->
-                    <h6 class="s-17 w-700 text-white">Paket & Harga</h6>
-
-                    <!-- Links -->
-                    <ul class="foo-links clearfix">
-                        <li>
-                            <a href="{{ route('packet.ritel') }}">
-                                <p class="text-white">Broadband</p>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('packet.dedicated') }}">
-                                <p class="text-white">Dedicated</p>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('packet.internettv') }}">
-                                <p class="text-white">Internet + TV</p>
-                            </a>
-                        </li>
+            @foreach ($menus as $title => $links)
+                <div class="col-6 col-md-4 col-lg-2">
+                    <h6 class="cf-title">{{ $title }}</h6>
+                    <ul class="cf-links">
+                        @foreach ($links as $link)
+                            <li>
+                                <a href="{{ $link['url'] }}"
+                                    @if (!empty($link['external'])) target="_blank" rel="noopener noreferrer" @endif>
+                                    {{ $link['label'] }}
+                                </a>
+                            </li>
+                        @endforeach
                     </ul>
-
                 </div>
-            </div> <!-- END FOOTER LINKS -->
+            @endforeach
 
+            <div class="col-md-12 col-lg-2">
+                <h6 class="cf-title">Hubungi Kami</h6>
+                <ul class="cf-contact">
+                    <li>
+                        <i class="far fa-envelope"></i>
+                        {{ $email_pt }}
+                    </li>
+                    <li>
+                        <i class="fab fa-whatsapp"></i>
+                        {{ $phone_pt }}
+                    </li>
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>
+                            <a href="{{ $link_map }}" class="map-link-static" target="_blank"
+                                rel="noopener noreferrer">{{ $alamat_pt }}</a>
+                        </span>
+                    </li>
+                </ul>
+            </div>
 
-            <!-- FOOTER LINKS -->
-            <div class="col-sm-4 col-md-3 col-xl-2">
-                <div class="footer-links fl-2">
+        </div>
 
-                    <!-- Title -->
-                    <h6 class="s-17 w-700 text-white">Pelanggan</h6>
-
-                    <!-- Links -->
-                    <ul class="foo-links clearfix">
-                        <li>
-                            <a href="{{ route('packet.ritel') }}">
-                                <p class="text-white">Daftar</p>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://client.idnet.id/login" target="_blank" rel="noopener noreferrer">
-                                <p class="text-white">Billing</p>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('contact') }}">
-                                <p class="text-white">Hubungi Kami</p>
-                            </a>
-                        </li>
-                    </ul>
-
-                </div>
-            </div> <!-- END FOOTER LINKS -->
-
-
-            <!-- FOOTER LINKS -->
-            <div class="col-sm-4 col-md-3 col-xl-2">
-                <div class="footer-links fl-3">
-
-                    <!-- Title -->
-                    <h6 class="s-17 w-700 text-white">informasi</h6>
-
-                    <!-- Links -->
-                    <ul class="foo-links clearfix">
-                        <li>
-                            <a href="{{ route('tremofservice') }}">
-                                <p class="text-white">Terms of Use</p>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('privacy') }}">
-                                <p class="text-white">Privacy Policy</p>
-                            </a>
-                        </li>
-                       
-                    </ul>
-
-                </div>
-            </div> <!-- END FOOTER LINKS -->
-
-
-            <!-- FOOTER LINKS -->
-            <div class="col-sm-6 col-md-3">
-                <div class="footer-links fl-4">
-
-                    <!-- Title -->
-                    <h6 class="s-17 w-700 text-white">Hubungi Kami</h6>
-                    <p class="s-15">
-                        Untuk informasi lebih lanjut mengenai Cs Net silakan hubungi kami di:
-                    </p>
-                    <!-- Mail Link -->
-                    <p class="footer-mail-link ico-25">
-                    <div class="d-flex ico-25 align-content-center align-items-center gap-1">
-                        <span class="flaticon-email"></span>
-                        <a href="mailto:admin@csnet.id">
-                            <p class="s-15 text-white">admin@csnet.id</p>
-                        </a>
-                    </div>
-                    <div class="d-flex ico-25 align-content-center align-items-center gap-1">
-                        <span class="flaticon-whatsapp text-white"></span>
-                        <a href="https://wa.me/6282111777179?text=Halo">
-                            <p class="s-15 text-white">6282111777179</p>
-                        </a>
-                    </div>
-                    <div class="d-flex ico-25 align-content-center  gap-1">
-                        <span class="flaticon-map"></span>
-                        <p class="s-15">jln. Letjen S. Parman No. 58, Pakis, Banyuwangi 68418</p>
-                    </div>
-                    </p>
-
-
-
-                </div>
-            </div> <!-- END FOOTER LINKS -->
-
-
-        </div> <!-- END FOOTER CONTENT -->
-
-
-        <hr> <!-- FOOTER DIVIDER LINE -->
-
-
-        <!-- BOTTOM FOOTER -->
-        <div class="bottom-footer">
-            <div class="row row-cols-1 row-cols-md-2 d-flex align-items-center">
-
-
-                <!-- FOOTER COPYRIGHT -->
-                <div class="col">
-                    <div class="footer-copyright">
-                        <p class="p-sm">&copy; <span id="year"></span> CSNET All Rights Reserved</p>
-                    </div>
-                </div>
-
-
-            
-
-
-            </div> <!-- End row -->
-        </div> <!-- END BOTTOM FOOTER -->
-        <a href="https://wa.me/6282116879977?text=Halo" class="floating" target="_blank">
-            <i class="fab fa-whatsapp fab-icon"></i>
-        </a>
-
+        <div class="cf-bottom">
+            <p>&copy; {{ date('Y') }} {{ $company_name }}. All Rights Reserved.</p>
+            <div class="cf-bottom-links">
+                <a href="{{ route('tremofservice') }}">Terms</a>
+                <a href="{{ route('privacy') }}">Privacy</a>
+            </div>
+        </div>
     </div>
     <!-- End container -->
-</footer> --}}
-
-
-@push('js')
-    <script>
-        const yearEl = document.getElementById("year");
-        if (yearEl) yearEl.textContent = new Date().getFullYear();
-    </script>
-@endpush
+</footer>

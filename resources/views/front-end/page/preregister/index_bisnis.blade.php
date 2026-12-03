@@ -3,11 +3,6 @@
 @section('title', $page_name)
 
 @push('css')
-    <style>
-        .cekarea {
-            background-color: #25316D
-        }
-    </style>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
         rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
@@ -15,6 +10,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
         rel="stylesheet" />
     <style>
+        .cekarea {
+            background-color: #25316D
+        }
+
+        #page,
+        .wsmenucontainer {
+            overflow: clip !important;
+        }
+
         @layer base {
 
             html,
@@ -93,6 +97,12 @@
         .segment-btn[aria-checked="true"] .seg-radio::after {
             transform: scale(1);
         }
+
+        .sticky-box {
+            position: sticky;
+            z-index: 20;
+            color: #ffffff;
+        }
     </style>
 @endpush
 
@@ -109,7 +119,7 @@
                 <main class="w-full bg-background min-h-screen">
                     <div class="flex flex-col w-full">
                         <!-- Subtle Ambient Glow Background -->
-                        <div class="relative w-full overflow-hidden">
+                        <div class="relative w-full overflow-x-clip">
                             <div
                                 class="absolute -top-40 right-10 w-96 h-96 bg-primary-fixed/20 rounded-full blur-3xl pointer-events-none">
                             </div>
@@ -524,7 +534,7 @@
                                     </div>
 
                                     <!-- Right Sidebar (4 Cols) -->
-                                    <div class="lg:col-span-4 flex flex-col gap-space-lg sticky top-24">
+                                    <div class="lg:col-span-4 flex flex-col gap-space-lg sticky top-24 sticky-box">
                                         <div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm">
                                             <h3
                                                 class="font-headline-md text-headline-md text-on-surface pb-space-xs mb-space-md flex items-center justify-between">
@@ -638,28 +648,26 @@
                                                         class="material-symbols-outlined text-[20px]">support_agent</span>
                                                 </div>
                                                 <div>
-                                                    <h4 class="font-title-sm text-title-sm text-on-surface font-bold">Butuh
-                                                        Bantuan Registrasi?</h4>
+                                                    <h4 class="font-title-sm text-title-sm text-on-surface font-bold">
+                                                        Butuh Bantuan Registrasi?
+                                                    </h4>
                                                     <p
                                                         class="font-body-md text-body-md text-on-surface-variant mt-0.5 mb-space-sm">
-                                                        Tim representatif kami siap memandu proses cek area dan berkas Anda.
+                                                        Tim representatif kami siap memandu proses cek area dan
+                                                        berkas Anda.
                                                     </p>
                                                     <div class="flex flex-col gap-1.5 font-body-md text-body-md">
+                                                        @php $waNumber = preg_replace('/[^0-9]/', '', $phone_pt); @endphp
                                                         <a class="flex items-center gap-2 text-primary hover:underline font-semibold"
-                                                            href="https://wa.me/628113456789" target="_blank">
+                                                            href="https://wa.me/{{ $waNumber }}" target="_blank"
+                                                            rel="noopener">
                                                             <span class="material-symbols-outlined text-[18px]">chat</span>
-                                                            WhatsApp: 0811-3456-789
-                                                        </a>
-                                                        <a class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors"
-                                                            href="tel:08001234567">
-                                                            <span class="material-symbols-outlined text-[18px]">call</span>
-                                                            Toll-Free: 0800-1-CSNET (27638)
+                                                            WhatsApp: {{ $phone_pt }}
                                                         </a>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-
                                         <div
                                             class="p-space-md rounded-2xl bg-surface-container-low flex items-center gap-space-sm">
                                             <span
@@ -673,7 +681,6 @@
                                                     1 x 24 jam setelah verifikasi</span>
                                             </div>
                                         </div>
-                                    </div>
                                 </form>
 
                                 <script>

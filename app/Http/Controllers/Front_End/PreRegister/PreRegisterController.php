@@ -9,17 +9,21 @@ use GuzzleHttp\Exception\GuzzleException;
 use GuzzleHttp\Psr7\Utils;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
+use App\Models\Setting;
 
 class PreRegisterController extends Controller
 {
     public function index()
     {
+        $phone_pt = Setting::query()->where('key', 'phone_pt')->first()?->value;
 
         $data = [
             'page_name' => 'Preregister',
+            'phone_pt' => $phone_pt,
             'navlight' => true,
             'slotJam' => PreRegisterRequest::SLOT_JAM,
         ];
+
         return view('front-end.page.preregister.index', $data);
     }
 
@@ -36,7 +40,7 @@ class PreRegisterController extends Controller
         }
 
         $mulai = microtime(true);
-        $durasi = fn () => (int) round((microtime(true) - $mulai) * 1000);
+        $durasi = fn() => (int) round((microtime(true) - $mulai) * 1000);
 
         Log::info('PreRegister: mengirim ke API', [
             'ktp_kb' => (int) ceil($request->file('ktp')->getSize() / 1024),

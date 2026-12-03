@@ -340,6 +340,42 @@
                 margin-left: 0;
             }
         }
+
+        .hcs-type.is-typing::after {
+            content: "";
+            display: inline-block;
+            width: 3px;
+            height: .85em;
+            margin-left: 6px;
+            background: #7FD8FF;
+            border-radius: 2px;
+            vertical-align: -.08em;
+            animation: hcsCaret .8s steps(1) infinite;
+        }
+
+        .hcs-type.is-done::after {
+            animation: hcsCaret .8s steps(1) 3, hcsCaretOut .3s ease 2.4s forwards;
+        }
+
+        @keyframes hcsCaret {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        @keyframes hcsCaretOut {
+            to {
+                opacity: 0;
+            }
+        }
+
+        .hcs-type {
+            transition: opacity .6s ease;
+        }
+
+        .hcs-type.is-fading {
+            opacity: 0;
+        }
     </style>
 @endpush
 
@@ -367,7 +403,7 @@
                 <!-- HERO TEXT -->
                 <div class="hcs-txt wow fadeInLeft">
                     <div class="hcs-eyebrow"><span class="dot"></span>PT CAHAYA SENTRA INTERNET</div>
-                    <h1>Internet Cepat &amp; Stabil, <span>Tanpa Batas.</span></h1>
+                    <h1 class="hcs-type">Internet Cepat &amp; Stabil, <span>Tanpa Batas.</span></h1>
                     <p class="hcs-lead">Koneksi super cepat untuk rumah dan bisnis Anda, dengan paket terjangkau dan tim
                         teknisi lokal yang siap membantu.</p>
                     <div class="hcs-cta">
@@ -452,11 +488,11 @@
                     <div class="owl-carousel brands-carousel-5">
                         <!-- BRAND LOGO IMAGE -->
                         <!-- @foreach ($partner as $item)
-                            <div class="brand-logo p-2">
-                                <a href="#"><img class="img-fluid"
-                                        src="{{ url('storage/images/partner/' . $item->logo) }}" alt="brand-logo"></a>
-                            </div>
-                        @endforeach -->
+    <div class="brand-logo p-2">
+                                                                <a href="#"><img class="img-fluid"
+                                                                        src="{{ url('storage/images/partner/' . $item->logo) }}" alt="brand-logo"></a>
+                                                            </div>
+    @endforeach -->
 
                     </div>
                 </div>
@@ -1569,3 +1605,74 @@
         </div> <!-- End container -->
     </section> <!-- END FAQs-2 -->
 @endsection
+@push('js')
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const el = document.querySelector('.hcs-type');
+            if (!el) return;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            const SPEED = 65;
+            const START_DELAY = 500;
+            const LOOP = true;
+            const ERASE_SPEED = 35;
+            const HOLD = 2500;
+
+            const parts = Array.from(el.childNodes).map(function(node) {
+                return {
+                    node: node.cloneNode(false),
+                    text: node.textContent
+                };
+            });
+
+            el.setAttribute('aria-label', el.textContent.trim());
+            el.style.minHeight = el.offsetHeight + 'px';
+            el.textContent = '';
+            parts.forEach(function(p) {
+                p.node.textContent = '';
+                el.appendChild(p.node);
+            });
+            el.classList.add('is-typing');
+
+            let partIndex = 0;
+            let charIndex = 0;
+
+            function type() {
+                if (partIndex >= parts.length) {
+                    if (LOOP) return setTimeout(erase, HOLD);
+                    el.classList.add('is-done');
+                    return;
+                }
+
+                const part = parts[partIndex];
+                charIndex++;
+                part.node.textContent = part.text.slice(0, charIndex);
+                const ch = part.text.charAt(charIndex - 1);
+
+                if (charIndex >= part.text.length) {
+                    partIndex++;
+                    charIndex = 0;
+                }
+
+                const pause = (ch === ',' || ch === '&') ? 350 : SPEED + Math.random() * 40;
+                setTimeout(type, pause);
+            }
+
+            function erase() {
+                el.classList.add('is-fading');
+
+                setTimeout(function() {
+                    parts.forEach(function(p) {
+                        p.node.textContent = '';
+                    });
+                    partIndex = 0;
+                    charIndex = 0;
+                    el.classList.remove('is-fading');
+                    setTimeout(type, START_DELAY);
+                }, 600);
+            }
+
+            setTimeout(type, START_DELAY);
+        });
+    </script>
+@endpush
