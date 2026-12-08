@@ -50,10 +50,12 @@
                                     <li aria-haspopup="true"><a href="{{ route('packet.ritel') }}">Broadband</a></li>
                                     <li aria-haspopup="true"><a href="{{ route('packet.dedicated') }}">Dedicated</a>
                                     </li>
-                                    <li aria-haspopup="true"><a href="{{ route('packet.internettv') }}">Internet +
-                                            TV</a>
-                                    </li>
-                                    <li aria-haspopup="true"><a href="https://cloudpedia.id/">Hosting</a></li>
+                                    <li aria-haspopup="true"><a href="">Internet +
+                                            TV</a></li>
+                                    <li aria-haspopup="true"><a href="">Hosting</a></li>
+                                    {{-- <li aria-haspopup="true"><a href="{{ route('packet.internettv') }}">Internet +
+                                            TV</a></li>
+                                    <li aria-haspopup="true"><a href="https://cloudpedia.id/">Hosting</a></li> --}}
                                     <li aria-haspopup="true"><a href="{{ route('packet.promo') }}">Promo</a></li>
                                 </ul>
                             </li>
@@ -188,10 +190,14 @@
                                     <li aria-haspopup="true"><a href="{{ route('packet.ritel') }}">Broadband</a></li>
                                     <li aria-haspopup="true"><a href="{{ route('packet.dedicated') }}">Dedicated</a>
                                     </li>
-                                    <li aria-haspopup="true"><a href="{{ route('packet.internettv') }}">Internet +
+                                    <li aria-haspopup="true"><a href="">Internet +
                                             TV</a>
                                     </li>
-                                    <li aria-haspopup="true"><a href="https://cloudpedia.id/">Hosting</a></li>
+                                    <li aria-haspopup="true"><a href="">Hosting</a></li>
+                                    {{-- <li aria-haspopup="true"><a href="{{ route('packet.internettv') }}">Internet +
+                                            TV</a>
+                                    </li>
+                                    <li aria-haspopup="true"><a href="https://cloudpedia.id/">Hosting</a></li> --}}
                                     <li aria-haspopup="true"><a href="{{ route('packet.promo') }}">Promo</a></li>
                                 </ul>
                             </li>

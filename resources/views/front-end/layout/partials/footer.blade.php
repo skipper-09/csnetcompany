@@ -284,13 +284,16 @@
         'Paket & Harga' => [
             ['label' => 'Broadband', 'url' => route('packet.ritel')],
             ['label' => 'Dedicated', 'url' => route('packet.dedicated')],
-            ['label' => 'Internet + TV', 'url' => route('packet.internettv')],
+            // ['label' => 'Internet + TV', 'url' => route('packet.internettv')],
+            ['label' => 'Internet + TV', 'url' => ''],
         ],
         'Daftar Pelanggan' => [
             ['label' => 'Ritel', 'url' => route('preregister')],
             ['label' => 'Bisnis', 'url' => route('preregister_bisnis')],
-            ['label' => 'Idvision TV ', 'url' => $idvision],
-            ['label' => 'Cloudpedia Hosting ', 'url' => $cloudpedia],
+            ['label' => 'Idvision TV ', 'url' => ''],
+            ['label' => 'Cloudpedia Hosting ', 'url' => ''],
+            // ['label' => 'Idvision TV ', 'url' => $idvision],
+            // ['label' => 'Cloudpedia Hosting ', 'url' => $cloudpedia],
             // ['label' => 'Billing', 'url' => 'https://client.idnet.id/login', 'external' => true],
             // ['label' => 'Hubungi Kami', 'url' => route('contact')],
         ],
@@ -375,4 +378,27 @@
         </div>
     </div>
     <!-- End container -->
+
+    {{-- <script>
+        window.chatwootSettings = {
+            "position": "right",
+            "type": "standard",
+            "launcherTitle": ""
+        };
+        (function(d, t) {
+            var BASE_URL = "https://app.chatwoot.com";
+            var g = d.createElement(t),
+                s = d.getElementsByTagName(t)[0];
+            g.src = BASE_URL + "/packs/js/sdk.js";
+            g.async = true;
+            s.parentNode.insertBefore(g, s);
+            g.onload = function() {
+                window.chatwootSDK.run({
+                    websiteToken: '9RjXjQr6s1mTrqdCbRxcFjRR',
+                    baseUrl: BASE_URL
+                })
+            }
+        })(document, "script");
+    </script> --}}
+
 </footer>
