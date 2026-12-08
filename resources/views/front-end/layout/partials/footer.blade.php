@@ -223,6 +223,7 @@
             'wa_me',
             'link_daftar_idvision',
             'link_daftar_cloudpedia',
+            'chatwoot_token',
         ])
         ->pluck('value', 'key');
 
@@ -238,6 +239,7 @@
     $youtube = $settings['youtube'] ?? null;
     $idvision = $settings['link_daftar_idvision'] ?? null;
     $cloudpedia = $settings['link_daftar_cloudpedia'] ?? null;
+    $chatwoot_token = $settings['chatwoot_token'] ?? null;
 
     $socials = [
         ['name' => 'Email', 'icon' => 'far fa-envelope', 'class' => 'sc-email', 'url' => 'mailto:admin@mycsnet.com'],
@@ -285,13 +287,10 @@
             ['label' => 'Broadband', 'url' => route('packet.ritel')],
             ['label' => 'Dedicated', 'url' => route('packet.dedicated')],
             // ['label' => 'Internet + TV', 'url' => route('packet.internettv')],
-            ['label' => 'Internet + TV', 'url' => ''],
         ],
         'Daftar Pelanggan' => [
             ['label' => 'Ritel', 'url' => route('preregister')],
             ['label' => 'Bisnis', 'url' => route('preregister_bisnis')],
-            ['label' => 'Idvision TV ', 'url' => ''],
-            ['label' => 'Cloudpedia Hosting ', 'url' => ''],
             // ['label' => 'Idvision TV ', 'url' => $idvision],
             // ['label' => 'Cloudpedia Hosting ', 'url' => $cloudpedia],
             // ['label' => 'Billing', 'url' => 'https://client.idnet.id/login', 'external' => true],
@@ -379,7 +378,7 @@
     </div>
     <!-- End container -->
 
-    {{-- <script>
+    <script>
         window.chatwootSettings = {
             "position": "right",
             "type": "standard",
@@ -394,11 +393,11 @@
             s.parentNode.insertBefore(g, s);
             g.onload = function() {
                 window.chatwootSDK.run({
-                    websiteToken: '9RjXjQr6s1mTrqdCbRxcFjRR',
+                    websiteToken: '{{ $chatwoot_token }}',
                     baseUrl: BASE_URL
                 })
             }
         })(document, "script");
-    </script> --}}
+    </script>
 
 </footer>

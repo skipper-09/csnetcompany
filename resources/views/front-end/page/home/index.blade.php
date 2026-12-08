@@ -488,9 +488,9 @@
                         <!-- BRAND LOGO IMAGE -->
                         <!-- @foreach ($partner as $item)
     <div class="brand-logo p-2">
-                                                                            <a href="#"><img class="img-fluid"
-                                                                                    src="{{ url('storage/images/partner/' . $item->logo) }}" alt="brand-logo"></a>
-                                                                        </div>
+                                                                                    <a href="#"><img class="img-fluid"
+                                                                                            src="{{ url('storage/images/partner/' . $item->logo) }}" alt="brand-logo"></a>
+                                                                                </div>
     @endforeach -->
 
                     </div>
@@ -1060,7 +1060,7 @@
     </section> --}}
 
     <!-- TEXT CONTENT============================================= -->
-    <section class="py-100 ct-02 content-section division">
+    {{-- <section class="py-100 ct-02 content-section division">
         <div class="container">
             <!-- SECTION CONTENT (ROW) -->
             <div class="row d-flex align-items-center">
@@ -1087,7 +1087,7 @@
                                 class="btn btn-primary btn--theme">Selengkapnya</button></a>
                     </div> <!-- END SECTION CONTENT (ROW) -->
                 </div> <!-- End container -->
-    </section> <!-- END TEXT CONTENT -->
+    </section> <!-- END TEXT CONTENT --> --}}
 
     <!-- BOX CONTENT============================================= -->
     {{-- <section class="pt-100 ws-wrapper content-section">
