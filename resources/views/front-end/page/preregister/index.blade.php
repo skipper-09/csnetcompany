@@ -7,6 +7,7 @@
 @endpush
 
 @push('js')
+    @include('front-end.page.preregister.partials.preloader')
     @include('front-end.page.preregister.partials.tailwind')
     @include('front-end.page.preregister.partials.scripts')
 @endpush
