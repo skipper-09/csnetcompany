@@ -331,6 +331,13 @@
                             </a>
                         </li>
                     @endcan
+                    @can('read-knowledgebase')
+                        <li class="{{ $page_name == 'Knowledge Base' ? 'menu-item active' : 'menu-item' }}">
+                            <a href=" {{ route('backend.knowledgebase') }}" class="menu-link">
+                                <div data-i18n="area">Knowledge Base</div>
+                            </a>
+                        </li>
+                    @endcan
                     @can('read-tremofservice')
                         <li class="{{ $page_name == 'Syarat Dan Ketentuan' ? 'menu-item active' : 'menu-item' }}">
                             <a href=" {{ route('backend.tremofservice') }}" class="menu-link">

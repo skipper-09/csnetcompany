@@ -30,6 +30,7 @@ use App\Http\Controllers\Backend\Career\CategoryJobController;
 use App\Http\Controllers\Backend\karir\LowonganController;
 use App\Http\Controllers\Backend\PDF\PDFController;
 use App\Http\Controllers\Backend\karir\LamaranController as AdminLamaranController;
+use App\Http\Controllers\Backend\Knowledgebase\KnowledgebaseController;
 use App\Http\Controllers\Backend\MitraRegistration\MitraRegistrationController as AdminMitraController;
 use App\Http\Controllers\Backend\Setting\SettingController;
 use App\Http\Controllers\ChatwootWebhookController;
@@ -172,6 +173,17 @@ Route::prefix('admin')->middleware('auth')->group(function () {
         Route::get('/edit/{id}', [FaqFaqController::class, 'show'])->name('backend.faq.edit')->can('update-faq');
         Route::put('/update/{id}', [FaqFaqController::class, 'update'])->name('backend.faq.update');
         Route::delete('/delete/{id}', [FaqFaqController::class, 'destroy'])->name('backend.faq.delete')->can('delete-faq');
+    });
+
+    //route Knowledge Base
+    Route::prefix('knowledge-base')->group(function () {
+        Route::get('', [KnowledgebaseController::class, 'index'])->name('backend.knowledgebase')->can('read-knowledgebase');
+        Route::get('/getData', [KnowledgebaseController::class, 'getData'])->name('backend.knowledgebase.getData');
+        Route::get('tambah', [KnowledgebaseController::class, 'create'])->name('backend.add.knowledgebase')->can('create-knowledgebase');
+        Route::post('store', [KnowledgebaseController::class, 'store'])->name('backend.knowledgebase.store');
+        Route::get('/edit/{id}', [KnowledgebaseController::class, 'show'])->name('backend.knowledgebase.edit')->can('update-knowledgebase');
+        Route::put('/update/{id}', [KnowledgebaseController::class, 'update'])->name('backend.knowledgebase.update');
+        Route::delete('/delete/{id}', [KnowledgebaseController::class, 'destroy'])->name('backend.knowledgebase.delete')->can('delete-knowledgebase');
     });
 
     //route tremofservice

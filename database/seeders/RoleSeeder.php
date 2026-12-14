@@ -39,6 +39,10 @@ class RoleSeeder extends Seeder
             'create-faq',
             'update-faq',
             'delete-faq',
+            'read-knowledgebase',
+            'create-knowledgebase',
+            'update-knowledgebase',
+            'delete-knowledgebase',
             'read-tremofservice',
             'update-tremofservice',
             'delete-tremofservice',
@@ -114,7 +118,7 @@ class RoleSeeder extends Seeder
             'create-spk',
             'update-spk',
             'delete-spk',
-            
+
             'read-vendorsupplier',
 
             'read-vendor',
@@ -157,6 +161,10 @@ class RoleSeeder extends Seeder
             'create-faq',
             'update-faq',
             'delete-faq',
+            'read-knowledgebase',
+            'create-knowledgebase',
+            'update-knowledgebase',
+            'delete-knowledgebase',
             'read-tremofservice',
             'update-tremofservice',
             'delete-tremofservice',
@@ -252,7 +260,7 @@ class RoleSeeder extends Seeder
             'create-lamaran',
             'update-lamaran',
             'delete-lamaran',
-        
+
             'read-settings',
             'create-settings',
             'update-settings',

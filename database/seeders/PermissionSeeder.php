@@ -126,6 +126,11 @@ class PermissionSeeder extends Seeder
             'create-settings',
             'update-settings',
             'delete-settings',
+
+            'read-knowledgebase',
+            'create-knowledgebase',
+            'update-knowledgebase',
+            'delete-knowledgebase',
         ];
 
         foreach ($arrayOfPermissionNames as $permissionName) {

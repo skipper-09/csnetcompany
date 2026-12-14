@@ -21,7 +21,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Blade::directive('currency', function ( $expression ) { return "Rp. <?php echo number_format($expression,0,',','.'); ?>"; });
+        Blade::directive('currency', function ($expression) {
+            return "Rp. <?php echo number_format($expression,0,',','.'); ?>";
+        });
         Carbon::setLocale('id');
+        // if (str_contains(request()->getHost(), 'ngrok') || app()->environment('production')) {
+        //     URL::forceScheme('https');
+        // }
     }
 }
