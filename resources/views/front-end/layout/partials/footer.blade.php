@@ -377,7 +377,7 @@
         </div>
     </div>
     <!-- End container -->
-
+    @include('partials.chat-widget');
     <script>
         window.chatwootSettings = {
             "position": "right",

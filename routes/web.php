@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AiChatController;
 use App\Http\Controllers\Backend\Auth\AuthController;
 use App\Http\Controllers\Backend\Auth\ProfileController;
 use App\Http\Controllers\Backend\Career\HiringJobController;
@@ -31,6 +32,7 @@ use App\Http\Controllers\Backend\PDF\PDFController;
 use App\Http\Controllers\Backend\karir\LamaranController as AdminLamaranController;
 use App\Http\Controllers\Backend\MitraRegistration\MitraRegistrationController as AdminMitraController;
 use App\Http\Controllers\Backend\Setting\SettingController;
+use App\Http\Controllers\ChatwootWebhookController;
 use App\Http\Controllers\Front_End\Blog\BlogController;
 use App\Http\Controllers\Front_End\Career\CareerController;
 use App\Http\Controllers\Front_End\Cekarea\CekareaController;
@@ -56,7 +58,9 @@ Route::get('/', function () {
     return redirect()->route('home');
 });
 
-//front end
+Route::post('/chat/ask', [AiChatController::class, 'ask'])->name('chat.ask');
+
+//front end1
 
 Route::get('', [HomeController::class, 'index'])->name('home');
 Route::get('/blog', [BlogController::class, 'index'])->name('blog');
@@ -366,7 +370,7 @@ Route::prefix('admin')->middleware('auth')->group(function () {
             Route::put('/update/{id}', [RoleController::class, 'update'])->name('backend.role.update');
             Route::delete('/delete/{id}', [RoleController::class, 'destroy'])->name('backend.role.delete')->can('read-role');
         });
-    
+
         Route::prefix('setting-data')->group(function () {
             Route::get('', [SettingController::class, 'index'])->name('backend.settings')->can('read-settings');
             Route::get('/getData', [SettingController::class, 'getData'])->name('backend.settings.getData');
@@ -398,5 +402,4 @@ Route::prefix('admin')->middleware('auth')->group(function () {
             ->name('document');
         Route::delete('/{mitra}', 'destroy')->name('destroy');
     });
-
 });
