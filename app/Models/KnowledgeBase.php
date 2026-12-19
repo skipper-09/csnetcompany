@@ -22,6 +22,27 @@ class KnowledgeBase extends Model
         'is_active' => 'boolean',
     ];
 
+    public function scopePublished($query)
+    {
+        return $query->where('is_active', true)
+            ->orderByDesc('priority')
+            ->orderBy('title');
+    }
+
+    // Mendukung isi berformat HTML maupun Markdown
+    public function getContentHtmlAttribute(): string
+    {
+        return \Illuminate\Support\Str::markdown($this->content ?? '');
+    }
+
+    public function getExcerptAttribute(): string
+    {
+        $plain = strip_tags(str_replace('<', ' <', $this->content_html));
+        $plain = html_entity_decode($plain, ENT_QUOTES, 'UTF-8');
+
+        return \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/u', ' ', $plain)), 150);
+    }
+
     public function scopeSearchRelevant(Builder $query, string $question, int $limit = 3): Builder
     {
         $stopWords = [

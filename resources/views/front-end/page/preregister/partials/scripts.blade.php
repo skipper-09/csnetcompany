@@ -179,7 +179,13 @@
 
                 if (!items.length) return showPlanMessage("Belum ada paket tersedia.");
 
-                const defaultIndex = Math.max(items.findIndex((i) => i.is_populer), 0);
+                // const defaultIndex = Math.max(items.findIndex((i) => i.is_populer), 0);
+
+                const layananId = new URLSearchParams(location.search).get("layanan");
+                const chosenIndex = items.findIndex((i) => String(i.id) === layananId);
+                const defaultIndex = chosenIndex >= 0 ? chosenIndex : Math.max(items.findIndex((i) => i
+                    .is_populer), 0);
+
                 const cards = items.map(renderPlanCard);
                 planGrid.replaceChildren(...cards);
 
@@ -345,6 +351,14 @@
             form.querySelectorAll('input[type="file"]').forEach((el) => el.dispatchEvent(new Event("change")));
             wilayah[0].el.dispatchEvent(new Event("change"));
             selectDefaultPlan();
+
+            const url = new URL(location.href);
+            ["latitude", "longitude"].forEach((name) => {
+                const input = form.querySelector(`[name="${name}"]`);
+                if (input) input.value = "";
+                url.searchParams.delete(name);
+            });
+            history.replaceState(history.state, "", url);
         }
 
         function showFailure(message) {

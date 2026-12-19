@@ -52,13 +52,14 @@ use App\Http\Controllers\Front_End\PreRegister\PreRegisterBisnisController;
 use App\Http\Controllers\Front_End\PreRegister\PreRegisterController;
 use App\Http\Controllers\Karir\LamaranController;
 use App\Http\Controllers\Front_End\MitraRegistration\MitraRegistrationController;
+use App\Http\Controllers\Front_End\Artikel\ArtikelController;
 use Illuminate\Support\Facades\Route;
 use App\Models\MitraRegistration;
 
 Route::get('/', function () {
     return redirect()->route('home');
 });
-
+Route::get('/artikel/{slug}', [ArtikelController::class, 'show'])->name('artikel.show');
 Route::post('/chat/ask', [AiChatController::class, 'ask'])->name('chat.ask');
 
 //front end1
