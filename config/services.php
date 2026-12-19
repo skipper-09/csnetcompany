@@ -40,4 +40,8 @@ return [
         'model' => env('GEMINI_MODEL', 'gemini-2.5-flash'),
     ],
 
+    'chatwoot' => [
+        'url' => env('CHATWOOT_URL'),
+        'inbox' => env('CHATWOOT_INBOX_IDENTIFIER'),
+    ],
 ];
