@@ -48,15 +48,21 @@ class PreRegisterController extends Controller
         ]);
 
         try {
-            $response = $client->post(config('app.base_url_api'), [
-                'headers' => ['Accept' => 'application/json'],
-                'multipart' => $this->multipart($request),
-                'connect_timeout' => 10,
-                'timeout' => 60,
-                'http_errors' => false,
-                // Redirect pada POST akan berubah jadi GET dan terlihat seolah sukses.
-                'allow_redirects' => false,
-            ]);
+            $response = $client->post(
+                rtrim(config('services.billing.url'), '/') . '/preregister',
+                [
+                    'headers' => [
+                        'Accept' => 'application/json',
+                        'Authorization' => 'Bearer ' . config('services.billing.secret'),
+                    ],
+                    'multipart' => $this->multipart($request),
+                    'connect_timeout' => 10,
+                    'timeout' => 60,
+                    'http_errors' => false,
+                    // Redirect pada POST akan berubah menjadi GET dan terlihat seolah sukses.
+                    'allow_redirects' => false,
+                ]
+            );
         } catch (GuzzleException $e) {
             Log::error('PreRegister: gagal terhubung ke API', [
                 'error' => $e->getMessage(),
@@ -69,12 +75,15 @@ class PreRegisterController extends Controller
         $status = $response->getStatusCode();
 
         if ($status >= 200 && $status < 300) {
-            Log::info('PreRegister: berhasil', ['status' => $status, 'durasi_ms' => $durasi()]);
+            Log::info('PreRegister: berhasil', [
+                'status' => $status,
+                'durasi_ms' => $durasi(),
+            ]);
 
             return $this->berhasil();
         }
 
-        $result = json_decode((string) $response->getBody(), true);
+        $result = json_decode((string) $response->getBody(), true) ?? [];
 
         if ($status === 422 && !empty($result['errors'])) {
             Log::warning('PreRegister: validasi ditolak API', [
@@ -82,15 +91,24 @@ class PreRegisterController extends Controller
                 'durasi_ms' => $durasi(),
             ]);
 
-            return response()->json(['message' => 'Periksa kembali isian Anda.', 'errors' => $result['errors']], 422);
+            return response()->json([
+                'message' => 'Periksa kembali isian Anda.',
+                'errors' => $result['errors'],
+            ], 422);
         }
 
-        // Data pemohon (NIK, dll.) sengaja tidak ikut dicatat di log.
-        Log::error('PreRegister: API menolak pengajuan', [
-            'status' => $status,
-            'message' => $result['message'] ?? null,
-            'durasi_ms' => $durasi(),
-        ]);
+        if ($status === 401 || $status === 403) {
+            Log::critical('PreRegister: autentikasi API ditolak', [
+                'status' => $status,
+                'durasi_ms' => $durasi(),
+            ]);
+        } else {
+            Log::error('PreRegister: API menolak pengajuan', [
+                'status' => $status,
+                'message' => $result['message'] ?? null,
+                'durasi_ms' => $durasi(),
+            ]);
+        }
 
         return $this->gagal('Terjadi kesalahan saat mengirim pengajuan. Silakan coba kembali.');
     }
