@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\AiChatController;
 use App\Http\Controllers\Backend\Auth\AuthController;
 use App\Http\Controllers\Backend\Auth\ProfileController;
 use App\Http\Controllers\Backend\Career\HiringJobController;
@@ -22,7 +21,6 @@ use App\Http\Controllers\Backend\Partner\PartnerController;
 use App\Http\Controllers\Backend\Privacy\PrivacyControllerBackend;
 use App\Http\Controllers\Backend\Promo\PromoControllerBackend;
 use App\Http\Controllers\Backend\Promo\PromoPacketController;
-use App\Http\Controllers\Backend\Setting\PermissionController;
 use App\Http\Controllers\Backend\Setting\RoleController;
 use App\Http\Controllers\Backend\Setting\UserController;
 use App\Http\Controllers\Backend\TremofServiceBackend\TremofServiceBackendController;
@@ -33,7 +31,6 @@ use App\Http\Controllers\Backend\karir\LamaranController as AdminLamaranControll
 use App\Http\Controllers\Backend\Knowledgebase\KnowledgebaseController;
 use App\Http\Controllers\Backend\MitraRegistration\MitraRegistrationController as AdminMitraController;
 use App\Http\Controllers\Backend\Setting\SettingController;
-use App\Http\Controllers\ChatwootWebhookController;
 use App\Http\Controllers\Front_End\Blog\BlogController;
 use App\Http\Controllers\Front_End\Career\CareerController;
 use App\Http\Controllers\Front_End\Cekarea\CekareaController;
@@ -52,6 +49,8 @@ use App\Http\Controllers\Front_End\PreRegister\PreRegisterBisnisController;
 use App\Http\Controllers\Front_End\PreRegister\PreRegisterController;
 use App\Http\Controllers\Karir\LamaranController;
 use App\Http\Controllers\Front_End\MitraRegistration\MitraRegistrationController;
+use App\Http\Controllers\Front_End\Artikel\ArtikelController;
+use App\Http\Controllers\Front_End\ChatwootChatController;
 use Illuminate\Support\Facades\Route;
 use App\Models\MitraRegistration;
 
@@ -59,7 +58,12 @@ Route::get('/', function () {
     return redirect()->route('home');
 });
 
-Route::post('/chat/ask', [AiChatController::class, 'ask'])->name('chat.ask');
+Route::get('/artikel/{slug}', [ArtikelController::class, 'show'])->name('artikel.show');
+
+Route::post('/chat/start', [ChatwootChatController::class, 'start'])->middleware('throttle:5,1')->name('chat.start');
+Route::get('/chat/messages', [ChatwootChatController::class, 'index'])->middleware('throttle:60,1')->name('chat.messages');
+Route::post('/chat/messages', [ChatwootChatController::class, 'send'])->middleware('throttle:20,1')->name('chat.send');
+Route::post('/chat/cs', [ChatwootChatController::class, 'cs'])->middleware('throttle:5,1')->name('chat.cs');
 
 //front end1
 
@@ -88,7 +92,7 @@ Route::get('/get-jalan/{kelurahan_id}', [CekareaController::class, 'getJalan']);
 Route::get('/view/file/{filename}', [MediaController::class, 'showFile'])->middleware('auth');
 
 Route::get('/preregister', [PreRegisterController::class, 'index'])->name('preregister');
-Route::post('/preregister', [PreRegisterController::class, 'store'])->middleware('throttle:10,1')->name('preregister.store');
+Route::post('/preregister', [PreregisterController::class, 'store'])->middleware('throttle:5,1')->name('preregister.store');
 Route::get('/preregister_bisnis', [PreRegisterBisnisController::class, 'index'])->name('preregister_bisnis');
 
 Route::get('/hubungi-kami', [ContactController::class, 'index'])->name('contact');

@@ -8,6 +8,22 @@
         .cekarea {
             background-color: #25316D
         }
+
+        a.btn.btn-daftar {
+            display: inline-block;
+            background-color: #006329 !important;
+            border: 1px solid #0ac959 !important;
+            color: #fff !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+
+        a.btn.btn-daftar:hover,
+        a.btn.btn-daftar:focus {
+            background-color: #028137 !important;
+            border-color: #0dec6a !important;
+            color: #fff !important;
+        }
     </style>
 @endpush
 
@@ -440,9 +456,22 @@
                         el.classList.remove("d-none", "text-success", "text-danger");
 
                         if (data.ready) {
+                            const daftarUrl = new URL(@json(url('/preregister')));
+                            daftarUrl.searchParams.set("latitude", coords.latitude);
+                            daftarUrl.searchParams.set("longitude", coords.longitude);
+
                             el.classList.add("text-success");
                             el.innerHTML =
-                                `AREA TERCOVER<br><small class="fs-6">Jarak ODP Terdekat Estimasi : ${data.distance} m</small>`;
+                                `AREA TERCOVER<br><small class="fs-6">Jarak ODP Terdekat Estimasi : ${data.distance} m</small><br>
+                                <a href="${daftarUrl}" class="btn btn-success btn-daftar mt-2">
+                                    <svg class="me-2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <circle cx="9" cy="7" r="4" />
+                                        <path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2" />
+                                        <path d="M19 8v6M16 11h6" />
+                                    </svg>
+                                    Daftar Sekarang
+                                </a>`;
                         } else {
                             el.classList.add("text-danger");
                             el.innerHTML =
