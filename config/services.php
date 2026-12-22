@@ -37,4 +37,9 @@ return [
         'url' => env('BILLING_API_URL'),
         'secret' => env('BILLING_API_SECRET'),
     ],
+
+    'groq' => [
+        'key'   => env('GROQ_API_KEY'),
+        'model' => env('GROQ_MODEL', 'openai/gpt-oss-20b'),
+    ],
 ];

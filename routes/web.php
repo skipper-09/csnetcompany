@@ -60,10 +60,13 @@ Route::get('/', function () {
 
 Route::get('/artikel/{slug}', [ArtikelController::class, 'show'])->name('artikel.show');
 
-Route::post('/chat/start', [ChatwootChatController::class, 'start'])->middleware('throttle:5,1')->name('chat.start');
-Route::get('/chat/messages', [ChatwootChatController::class, 'index'])->middleware('throttle:60,1')->name('chat.messages');
-Route::post('/chat/messages', [ChatwootChatController::class, 'send'])->middleware('throttle:20,1')->name('chat.send');
-Route::post('/chat/cs', [ChatwootChatController::class, 'cs'])->middleware('throttle:5,1')->name('chat.cs');
+Route::get('/chat/messages', [ChatwootChatController::class, 'index'])->middleware('throttle:chat-poll')->name('chat.messages');
+
+Route::middleware('throttle:chat-send')->group(function () {
+    Route::post('/chat/start', [ChatwootChatController::class, 'start'])->name('chat.start');
+    Route::post('/chat/messages', [ChatwootChatController::class, 'send'])->name('chat.send');
+    Route::post('/chat/cs', [ChatwootChatController::class, 'cs'])->name('chat.cs');
+});
 
 //front end1
 
