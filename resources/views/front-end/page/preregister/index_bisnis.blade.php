@@ -107,6 +107,13 @@
 @endpush
 
 @section('content')
+    @php
+        $settings = \App\Models\Setting::query()
+            ->whereIn('key', ['miinet_cabang_id'])
+            ->pluck('value', 'key');
+
+        $miinet_cabang_id = $settings['miinet_cabang_id'] ?? null;
+    @endphp
     <section id="hero-2" class="bg--05 hero-section">
 
     </section>
@@ -217,34 +224,9 @@
                                                             placeholder="Contoh: PT Maju Bersama Sejahtera" required>
                                                     </div>
                                                 </div>
-                                                <div>
-                                                    <label class="{{ $label }}" for="jenis_usaha">Jenis Usaha
-                                                        {!! $req !!}</label>
 
-                                                    <div class="relative">
-                                                        <span
-                                                            class="{{ $icon }} pointer-events-none">category</span>
-
-                                                        <select id="jenis_usaha" name="jenis_usaha" required
-                                                            class="w-full appearance-none rounded-lg border border-gray-300 bg-white py-2.5 pl-10 pr-10 text-sm text-gray-800 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30">
-                                                            <option value="">-- Pilih jenis usaha --</option>
-                                                        </select>
-
-                                                        <span
-                                                            class="material-symbols-outlined pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[20px] text-gray-400">
-                                                            expand_more
-                                                        </span>
-                                                    </div>
-
-                                                    {{-- Di luar wrapper relative supaya icon tidak bergeser --}}
-                                                    <div id="jenis_usaha_lainnya_wrap" class="relative mt-2 hidden">
-                                                        <span class="{{ $icon }} pointer-events-none">edit</span>
-                                                        <input type="text" id="jenis_usaha_lainnya"
-                                                            name="jenis_usaha_lainnya" placeholder="Sebutkan jenis usaha"
-                                                            maxlength="100"
-                                                            class="w-full rounded-lg border border-gray-300 bg-white py-2.5 pl-10 pr-3 text-sm text-gray-800 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30">
-                                                    </div>
-                                                </div>
+                                                <input type="hidden" name="jenis_usaha" value="rtrw">
+                                                <input type="hidden" name="cabang_id" value="{{ $miinet_cabang_id }}">
 
                                                 <div>
                                                     <label class="{{ $label }}" for="npwp">NPWP
@@ -407,8 +389,7 @@
                                                                 class="material-symbols-outlined absolute left-3 top-3.5 text-outline text-[18px]">explore</span>
                                                             <input
                                                                 class="w-full pl-10 pr-4 py-3 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md font-mono shadow-sm"
-                                                                id="latitude" name="latitude" type="text"
-                                                                value="-7.734812" required>
+                                                                id="latitude" name="latitude" type="text" required>
                                                             <span
                                                                 class="absolute right-3 top-3.5 font-label-md text-label-md text-outline">Lat</span>
                                                         </div>
@@ -417,8 +398,7 @@
                                                                 class="material-symbols-outlined absolute left-3 top-3.5 text-outline text-[18px]">explore</span>
                                                             <input
                                                                 class="w-full pl-10 pr-4 py-3 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md font-mono shadow-sm"
-                                                                id="longitude" name="longitude" type="text"
-                                                                value="113.689435" required>
+                                                                id="longitude" name="longitude" type="text" required>
                                                             <span
                                                                 class="absolute right-3 top-3.5 font-label-md text-label-md text-outline">Long</span>
                                                         </div>
@@ -878,17 +858,17 @@
                 const kecamatanEl = document.getElementById("kecamatan");
                 const kelurahanEl = document.getElementById("kelurahan");
 
-                const select = document.getElementById('jenis_usaha');
+                // const select = document.getElementById('jenis_usaha');
                 const other = document.getElementById('jenis_usaha_lainnya');
                 const otherWrap = document.getElementById('jenis_usaha_lainnya_wrap');
 
-                select.addEventListener('change', () => {
-                    const isOther = select.value === 'lainnya';
-                    otherWrap.classList.toggle('hidden', !isOther);
-                    other.required = isOther;
-                    if (isOther) other.focus();
-                    else other.value = '';
-                });
+                // select.addEventListener('change', () => {
+                //     const isOther = select.value === 'lainnya';
+                //     otherWrap.classList.toggle('hidden', !isOther);
+                //     other.required = isOther;
+                //     if (isOther) other.focus();
+                //     else other.value = '';
+                // });
 
                 if (!provinsiEl || !kotaEl || !kecamatanEl || !kelurahanEl) {
                     console.error("Dropdown wilayah tidak ditemukan di DOM:", {
@@ -936,35 +916,35 @@
                     }
                 })();
 
-                (async () => {
-                    const select = document.getElementById('jenis_usaha');
-                    const other = document.getElementById('jenis_usaha_lainnya');
+                // (async () => {
+                //     const select = document.getElementById('jenis_usaha');
+                //     const other = document.getElementById('jenis_usaha_lainnya');
 
-                    try {
-                        const res = await fetch(`${API_BASE}/jenis-usaha`, {
-                            headers: {
-                                Accept: "application/json"
-                            }
-                        });
-                        const json = await res.json();
+                //     try {
+                //         const res = await fetch(`${API_BASE}/jenis-usaha`, {
+                //             headers: {
+                //                 Accept: "application/json"
+                //             }
+                //         });
+                //         const json = await res.json();
 
-                        json.data.forEach(({
-                            value,
-                            label
-                        }) => {
-                            select.add(new Option(label, value));
-                        });
-                    } catch (e) {
-                        console.error('Gagal memuat jenis usaha', e);
-                    }
+                //         json.data.forEach(({
+                //             value,
+                //             label
+                //         }) => {
+                //             select.add(new Option(label, value));
+                //         });
+                //     } catch (e) {
+                //         console.error('Gagal memuat jenis usaha', e);
+                //     }
 
-                    select.addEventListener('change', () => {
-                        const isOther = select.value === 'lainnya';
-                        other.classList.toggle('hidden', !isOther);
-                        other.required = isOther;
-                        if (!isOther) other.value = '';
-                    });
-                })();
+                //     select.addEventListener('change', () => {
+                //         const isOther = select.value === 'lainnya';
+                //         other.classList.toggle('hidden', !isOther);
+                //         other.required = isOther;
+                //         if (!isOther) other.value = '';
+                //     });
+                // })();
 
                 provinsiEl.addEventListener("change", async function() {
                     resetSelect(kotaEl, "Memuat...");

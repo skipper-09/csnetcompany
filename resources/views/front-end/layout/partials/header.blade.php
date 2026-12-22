@@ -101,13 +101,14 @@
                             </li> --}}
                             <!-- DAFTAR SEKARANG -->
                             <li class="nav-cta-item mobile-last-link" aria-haspopup="true">
-                                <a href="#" class="nav-cta nav-cta--red">Daftar Sekarang</a>
-                                <ul class="sub-menu">
+                                <a href="{{ route('preregister_bisnis') }}" class="nav-cta nav-cta--red">Daftar
+                                    Sekarang</a>
+                                {{-- <ul class="sub-menu">
                                     <li aria-haspopup="true"><a href="{{ route('preregister') }}">Retail / Rumah</a>
                                     </li>
                                     <li aria-haspopup="true"><a href="{{ route('preregister_bisnis') }}">Bisnis</a>
                                     </li>
-                                </ul>
+                                </ul> --}}
                             </li>
                             @if ($memberLink)
                                 <li class="nav-cta-item mobile-last-link" aria-haspopup="true">
@@ -287,7 +288,7 @@
                             </li> --}}
                             <!-- DAFTAR SEKARANG -->
                             <li class="nav-cta-item mobile-last-link" aria-haspopup="true">
-                                <a href="javascript:void(0)" class="nav-cta nav-cta--red">
+                                <a href="{{ route('preregister_bisnis') }}" class="nav-cta nav-cta--red">
                                     <span style="display:inline-flex;align-items:center;gap:6px;">
                                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                                             stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -299,7 +300,7 @@
                                         Daftar Sekarang
                                     </span>
                                 </a>
-                                <ul class="sub-menu">
+                                {{-- <ul class="sub-menu">
                                     <li aria-haspopup="true">
                                         <a href="{{ route('preregister') }}">
                                             <span style="display:inline-flex;align-items:center;gap:8px;">
@@ -328,7 +329,7 @@
                                             </span>
                                         </a>
                                     </li>
-                                </ul>
+                                </ul> --}}
                             </li>
                             @if ($memberLink)
                                 <li class="nav-cta-item mobile-last-link" aria-haspopup="true">
