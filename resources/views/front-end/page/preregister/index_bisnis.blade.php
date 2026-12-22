@@ -3,6 +3,7 @@
 @section('title', $page_name)
 
 @push('css')
+    <link href="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/css/tom-select.min.css" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
         rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
@@ -102,6 +103,44 @@
             position: sticky;
             z-index: 20;
             color: #ffffff;
+        }
+
+        .ts-wrapper .ts-control {
+            padding: 12px 40px;
+            border: 0;
+            border-radius: .5rem;
+            background: #fff;
+            box-shadow: 0 1px 3px rgb(0 0 0 / .12);
+            font-size: 14px;
+            line-height: 22px;
+            min-height: 46px;
+        }
+
+        .ts-wrapper.focus .ts-control {
+            box-shadow: 0 0 0 2px #005e9f;
+        }
+
+        .ts-wrapper .ts-dropdown {
+            border: 0;
+            border-radius: .75rem;
+            box-shadow: 0 10px 25px rgb(0 0 0 / .12);
+            overflow: hidden;
+            font-size: 14px;
+            z-index: 30;
+        }
+
+        .ts-wrapper .ts-dropdown .option {
+            padding: 10px 16px;
+        }
+
+        .ts-wrapper .ts-dropdown .active {
+            background: #d2e4ff;
+            color: #131b2e;
+        }
+
+        .ts-wrapper .ts-dropdown .no-results {
+            padding: 12px 16px;
+            color: #717783;
         }
     </style>
 @endpush
@@ -484,9 +523,28 @@
                                                     class="font-label-md text-label-md bg-secondary-fixed text-on-secondary-fixed font-semibold px-space-sm py-1 rounded-full uppercase">100%
                                                     Fiber</span>
                                             </div>
-                                            <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md mt-5" id="planGrid">
-                                                <div class="col-span-2 text-center py-space-lg text-on-surface-variant">
-                                                    Memuat paket layanan...</div>
+                                            <div>
+                                                <label class="{{ $label }}" for="paketSelect">Paket Layanan
+                                                    {!! $req !!}</label>
+                                                <div class="relative">
+                                                    <span
+                                                        class="{{ $icon }} z-10 pointer-events-none">speed</span>
+                                                    <select id="paketSelect" name="selectedPlan" required disabled
+                                                        class="w-full pl-10 pr-4 py-3 rounded-lg text-body-md shadow-sm">
+                                                        <option value="">Memuat paket layanan...</option>
+                                                    </select>
+                                                    <span
+                                                        class="material-symbols-outlined absolute right-3 top-3.5 z-10 text-outline text-[20px] pointer-events-none">expand_more</span>
+                                                </div>
+
+                                                {{-- <div id="planDetail"
+                                                    class="hidden mt-space-md rounded-xl bg-surface-container-low p-space-md">
+                                                    <p id="planDeskripsi"
+                                                        class="font-body-md text-body-md text-on-surface-variant"></p>
+                                                    <ul id="planFitur"
+                                                        class="mt-space-xs space-y-1.5 font-body-md text-body-md text-on-surface-variant">
+                                                    </ul>
+                                                </div> --}}
                                             </div>
                                         </section>
 
@@ -693,6 +751,7 @@
 
 
     @push('js')
+        <script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
         <script src="https://cdn.tailwindcss.com"></script>
         <script id="tailwind-config">
             tailwind.config = {
@@ -980,19 +1039,13 @@
                     fillSelect(kelurahanEl, data, "Pilih Kelurahan/Desa");
                 });
 
-                const planGridEl = document.getElementById("planGrid");
-                const segmentTabsEl = document.getElementById("segmentTabs");
-                const segmentBtns = segmentTabsEl ? segmentTabsEl.querySelectorAll(".segment-btn") : [];
-
+                const planSelectEl = document.getElementById("paketSelect");
+                const setText = (id, text) => document.getElementById(id).textContent = text;
                 let allLayanan = [];
-                let activeSegment = null;
 
-                function getSegment(item) {
+                function isBisnis(item) {
                     const raw = String(item.segmen ?? item.kategori ?? "").trim().toLowerCase();
-                    if (["business", "bisnis", "corporate", "korporat", "usaha", "kantor"].includes(raw))
-                        return "business";
-                    if (["retail", "personal", "rumah", "home", "residensial"].includes(raw)) return "retail";
-                    return "retail";
+                    return ["business", "bisnis", "corporate", "korporat", "usaha", "kantor"].includes(raw);
                 }
 
                 function formatRp(n) {
@@ -1000,134 +1053,94 @@
                 }
 
                 function updateSummary(item) {
-                    const total = Number(item.harga) + Number(item.ppn) + Number(item.bhp_uso) + Number(item.pph_23);
-                    document.getElementById("summaryPlanName").textContent = item.nama;
-                    document.getElementById("summarySpeed").textContent = item.mbps + " Mbps";
-                    document.getElementById("summaryTotalPrice").textContent = formatRp(total);
-                    document.getElementById("summaryHargaDasar").textContent = formatRp(item.harga);
-                    document.getElementById("summaryPpn").textContent = formatRp(item.ppn);
-                    document.getElementById("summaryBhpUso").textContent = formatRp(item.bhp_uso);
-                    document.getElementById("summaryPph23").textContent = formatRp(item.pph_23);
+                    const n = (key) => Number(item?.[key] || 0);
+
+                    setText("summaryPlanName", item ? item.nama : "-");
+                    setText("summarySpeed", item ? `${item.mbps} Mbps` : "-");
+                    setText("summaryHargaDasar", formatRp(n("harga")));
+                    setText("summaryPpn", formatRp(n("ppn")));
+                    setText("summaryBhpUso", formatRp(n("bhp_uso")));
+                    setText("summaryPph23", formatRp(n("pph_23")));
+                    setText("summaryTotalPrice", formatRp(n("harga") + n("ppn") + n("bhp_uso") + n("pph_23")));
                 }
 
-                function renderPlanCard(item, isDefault) {
-                    const isPopuler = !!item.is_populer;
+                // function updateDetail(item) {
+                //     const fitur = item?.fitur || [];
+                //     const listEl = document.getElementById("planFitur");
 
-                    const fiturHtml = (item.fitur || [])
-                        .map((f) => `
-                            <li class="flex items-center gap-2">
-                                <span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
-                                ${f}
-                            </li>`)
-                        .join("");
+                //     setText("planDeskripsi", item?.deskripsi ?? "");
+                //     listEl.innerHTML = "";
 
-                    const label = document.createElement("label");
-                    label.className =
-                        "relative rounded-xl p-space-md cursor-pointer transition-all flex flex-col justify-between plan-card group " +
-                        (isPopuler ?
-                            "bg-surface-container-low shadow-md ring-2 ring-primary" :
-                            "bg-surface-container-lowest shadow-sm hover:shadow-md");
+                //     fitur.forEach((f) => {
+                //         const li = document.createElement("li");
+                //         li.className = "flex items-center gap-2";
+                //         li.innerHTML =
+                //             '<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span><span></span>';
+                //         li.lastElementChild.textContent = f;
+                //         listEl.appendChild(li);
+                //     });
 
-                    label.innerHTML = `
-                        ${isPopuler
-                            ? `<div class="absolute -top-3 right-4 bg-primary text-on-primary px-space-sm py-0.5 rounded-full font-label-md text-label-md font-bold uppercase tracking-wider shadow-sm">Paling Populer</div>`
-                            : ""}
-                        <input ${isDefault ? "checked" : ""} class="hidden" name="selectedPlan" type="radio"
-                            value="${item.id}" data-nama="${item.nama}" data-price="${item.harga}" />
-                        <div>
-                            <div class="flex justify-between items-start mb-space-xs">
-                                <span class="font-label-md text-label-md text-primary font-${isPopuler ? "bold" : "semibold"} uppercase">${item.kategori ?? item.nama}</span>
-                                <span class="w-5 h-5 rounded-full ${isDefault ? "bg-primary" : "bg-surface-container"} flex items-center justify-center check-indicator text-on-primary">
-                                    ${isDefault ? '<span class="material-symbols-outlined text-[14px]">check</span>' : ""}
-                                </span>
-                            </div>
-                            <div class="flex items-baseline gap-1 mb-space-xs">
-                                <span class="font-metric-stat text-metric-stat text-primary font-extrabold">${item.mbps}</span>
-                                <span class="font-title-sm text-title-sm text-primary font-bold">Mbps</span>
-                            </div>
-                            <p class="font-body-md text-body-md text-on-surface-variant mb-space-md">${item.deskripsi ?? ""}</p>
-                            <ul class="space-y-1.5 font-body-md text-body-md text-on-surface-variant mb-space-md">
-                                ${fiturHtml}
-                            </ul>
+                //     // document.getElementById("planDetail")
+                //     //     .classList.toggle("hidden", !item?.deskripsi && fitur.length === 0);
+                // }
+
+                function setPlanMessage(message) {
+                    planSelectEl.innerHTML = `<option value="">${message}</option>`;
+                    planSelectEl.disabled = true;
+                }
+
+                function initPlanSelect() {
+                    planSelectEl.innerHTML = '<option value=""></option>';
+                    planSelectEl.disabled = false;
+                    planSelectEl.className = "";
+
+                    const planSelect = new TomSelect(planSelectEl, {
+                        options: allLayanan.map((i) => ({
+                            ...i,
+                            id: String(i.id),
+                            cari: [i.nama, `${i.mbps} Mbps`, i.kategori, i.deskripsi].filter(
+                                Boolean).join(" "),
+                        })),
+                        valueField: "id",
+                        labelField: "nama",
+                        searchField: ["cari"],
+                        sortField: [{
+                            field: "$order"
+                        }],
+                        maxOptions: null,
+                        placeholder: "Ketik atau pilih paket...",
+                        render: {
+                            option: (d, escape) => `
+                <div class="flex items-center justify-between gap-4">
+                    <div>
+                        <div class="font-semibold">
+                            ${escape(d.nama)}
+                            ${d.is_populer ? '<span class="ml-1 rounded-full bg-primary px-2 py-0.5 text-[10px] font-bold text-white">Populer</span>' : ""}
                         </div>
-                        <div class="pt-space-xs border-t ${isPopuler ? "border-surface-variant" : "border-surface-container"} flex items-baseline justify-between">
-                            <span class="font-${isPopuler ? "headline-md text-headline-md" : "title-sm text-title-sm"} text-primary font-bold">${formatRp(item.harga)}</span>
-                            <span class="font-label-md text-label-md text-outline">/ bulan (Netto)</span>
-                        </div>
-                    `;
-
-                    label.addEventListener("click", function() {
-                        if (typeof selectPlan === "function") {
-                            selectPlan(item.nama, item.harga, label, item.ppn, item.bhp_uso, item.pph_23);
-                        }
-                        updateSummary(item);
+                        <div class="text-xs text-outline">${escape(String(d.mbps))} Mbps</div>
+                    </div>
+                    <div class="shrink-0 font-semibold text-primary">${escape(formatRp(d.harga))}</div>
+                </div>`,
+                            item: (d, escape) =>
+                                `<div>${escape(d.nama)} - ${escape(String(d.mbps))} Mbps</div>`,
+                            no_results: () => '<div class="no-results">Paket tidak ditemukan.</div>',
+                        },
+                        onChange(value) {
+                            const item = allLayanan.find((i) => String(i.id) === String(value));
+                            updateSummary(item);
+                            // updateDetail(item);
+                        },
+                        onItemAdd() {
+                            this.setTextboxValue("");
+                            this.refreshOptions(false);
+                            this.blur();
+                        },
                     });
 
-                    return label;
+                    // Default: paket populer, atau paket pertama
+                    const defaultItem = allLayanan.find((i) => i.is_populer) || allLayanan[0];
+                    planSelect.setValue(String(defaultItem.id));
                 }
-
-                function updateSegmentCounts() {
-                    segmentBtns.forEach((btn) => {
-                        const seg = btn.dataset.segment;
-                        const count = allLayanan.filter((i) => getSegment(i) === seg).length;
-                        const countEl = btn.querySelector(".segment-count");
-                        if (countEl) countEl.textContent = count;
-                        btn.disabled = count === 0;
-                        btn.classList.toggle("opacity-50", count === 0);
-                        btn.classList.toggle("cursor-not-allowed", count === 0);
-                    });
-                }
-
-                function setActiveSegmentBtn(segment) {
-                    const activeCls = ["bg-primary/10", "ring-2", "ring-primary", "text-primary", "shadow-md"];
-                    const inactiveCls = ["bg-surface-container-lowest", "ring-1", "ring-surface-container",
-                        "text-on-surface", "shadow-sm"
-                    ];
-
-                    segmentBtns.forEach((btn) => {
-                        const active = btn.dataset.segment === segment;
-                        btn.setAttribute("aria-checked", active ? "true" : "false");
-                        btn.classList.remove("bg-primary", "text-on-primary", ...activeCls, ...inactiveCls);
-                        btn.classList.add(...(active ? activeCls : inactiveCls));
-                    });
-                }
-
-                function renderSegment(segment) {
-                    activeSegment = segment;
-                    setActiveSegmentBtn(segment);
-
-                    const items = allLayanan.filter((i) => getSegment(i) === segment);
-                    planGridEl.innerHTML = "";
-
-                    if (items.length === 0) {
-                        planGridEl.innerHTML =
-                            '<div class="col-span-2 text-center py-space-lg text-on-surface-variant">Belum ada paket untuk segmen ini.</div>';
-                        return;
-                    }
-
-                    const defaultItem = items.find((i) => i.is_populer) || items[0];
-                    let defaultLabel = null;
-
-                    items.forEach((item) => {
-                        const isDefault = item === defaultItem;
-                        const label = renderPlanCard(item, isDefault);
-                        if (isDefault) defaultLabel = label;
-                        planGridEl.appendChild(label);
-                    });
-
-                    if (typeof selectPlan === "function" && defaultLabel) {
-                        selectPlan(defaultItem.nama, defaultItem.harga, defaultLabel, defaultItem.ppn, defaultItem
-                            .bhp_uso, defaultItem.pph_23);
-                    }
-                    updateSummary(defaultItem);
-                }
-
-                segmentBtns.forEach((btn) => {
-                    btn.addEventListener("click", function() {
-                        if (this.disabled || this.dataset.segment === activeSegment) return;
-                        renderSegment(this.dataset.segment);
-                    });
-                });
 
                 async function loadLayananFrontend() {
                     try {
@@ -1136,20 +1149,19 @@
                                 Accept: "application/json"
                             }
                         });
+                        if (!res.ok) throw new Error(`HTTP ${res.status}`);
                         const json = await res.json();
 
-                        allLayanan = (json.data || []).filter((i) => getSegment(i) === "business");
+                        allLayanan = (json.data || []).filter(isBisnis);
 
                         if (allLayanan.length === 0) {
-                            planGridEl.innerHTML =
-                                '<div class="col-span-2 text-center py-space-lg text-on-surface-variant">Belum ada paket bisnis tersedia.</div>';
+                            setPlanMessage("Belum ada paket bisnis tersedia");
                             return;
                         }
 
-                        renderSegment("business");
+                        initPlanSelect();
                     } catch (err) {
-                        planGridEl.innerHTML =
-                            '<div class="col-span-2 text-center py-space-lg text-error">Gagal memuat paket layanan.</div>';
+                        setPlanMessage("Gagal memuat paket layanan");
                         console.error(err);
                     }
                 }
@@ -1272,10 +1284,11 @@
 
                     const formData = new FormData(form);
 
-                    formData.append(
-                        "paket",
-                        form.querySelector('input[name="selectedPlan"]:checked')?.value || ""
-                    );
+                    // formData.append(
+                    //     "paket",
+                    //     form.querySelector('input[name="selectedPlan"]:checked')?.value || ""
+                    // );
+                    formData.append("paket", document.getElementById("paketSelect").value);
 
                     try {
                         const response = await fetch(`${API_BASE}/bisnis`, {
@@ -1320,6 +1333,7 @@
                         document.getElementById("summaryPpn").textContent = "Rp 0";
                         document.getElementById("summaryBhpUso").textContent = "Rp 0";
                         document.getElementById("summaryPph23").textContent = "Rp 0";
+                        document.getElementById("paketSelect").tomselect?.clear();
                     } catch (error) {
                         showAlert({
                             type: "error",
