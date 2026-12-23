@@ -88,6 +88,16 @@
                                 action="{{ route('preregister.store') }}" method="POST" enctype="multipart/form-data">
                                 @csrf
 
+                                @php
+                                    $settings = \App\Models\Setting::query()
+                                        ->whereIn('key', ['default_cabang_id'])
+                                        ->pluck('value', 'key');
+
+                                    $default_cabang_id = $settings['default_cabang_id'] ?? null;
+                                @endphp
+
+                                <input type="hidden" name="cabang_id" id="cabang_id" value="{{ $default_cabang_id }}">
+
                                 <div class="lg:col-span-8 flex flex-col gap-space-xl">
                                     @include('front-end.page.preregister.partials.identitas')
                                     @include('front-end.page.preregister.partials.alamat')

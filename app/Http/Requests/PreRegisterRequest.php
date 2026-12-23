@@ -88,6 +88,8 @@ class PreRegisterRequest extends FormRequest
 
             'paket' => ['required', 'string'],
             'terms' => ['accepted'],
+            'cabang_id' => ['nullable', 'uuid'],
+
         ];
     }
 
